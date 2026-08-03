@@ -26,16 +26,16 @@ const {
 <div class="mission-card glass-panel">
   <div class="card-header">
     <div class="mission-info">
-      <span class="mission-tag font-mono">MISSION PROFILE</span>
-      <h3 class="mission-name text-glow-cyan">🚀 {name}</h3>
+      <span class="mission-tag">MISSION PROFILE</span>
+      <h3 class="mission-name">{name}</h3>
     </div>
     <div class="status-indicator">
       <span class={`status-dot ${status.toLowerCase().replace(' ', '-')}`}></span>
-      <span class="status-label font-mono">{status}</span>
+      <span class="status-label">{status}</span>
     </div>
   </div>
 
-  <div class="specs-grid font-mono">
+  <div class="specs-grid">
     <div class="spec-item">
       <span class="spec-label">TARGET APOGEE:</span>
       <span class="spec-value">{targetApogee}</span>
@@ -47,7 +47,7 @@ const {
   </div>
 
   <div class="progress-section">
-    <div class="progress-info font-mono">
+    <div class="progress-info">
       <span>DEVELOPMENT PROGRESS</span>
       <span class="progress-percentage">{progress}%</span>
     </div>
@@ -59,7 +59,7 @@ const {
   </div>
 
   <div class="milestones-section">
-    <h4 class="section-title font-mono">SUB-SYSTEM MILESTONES</h4>
+    <h4 class="section-title">SUB-SYSTEM MILESTONES</h4>
     <ul class="milestone-list">
       {milestones.map((m) => (
         <li class="milestone-item">

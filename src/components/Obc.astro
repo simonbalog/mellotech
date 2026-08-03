@@ -15,7 +15,7 @@ const techTags = ["STM32H7", "Custom PCB", "Active Guidance", "LoRa Telemetry", 
   <div class="obc-glow-bar"></div>
 
   <div class="obc-header">
-    <span class="obc-tag font-mono">AVIONICS DEEP DIVE</span>
+    <span class="obc-tag">AVIONICS DEEP DIVE</span>
     <h3 class="obc-title">Onboard Computer</h3>
     <p class="obc-lead">
       Our flight computer is built around the <strong>STM32H743</strong> — a 480 MHz ARM Cortex-M7
@@ -24,7 +24,7 @@ const techTags = ["STM32H7", "Custom PCB", "Active Guidance", "LoRa Telemetry", 
     </p>
   </div>
 
-  <ul class="obc-features font-mono">
+  <ul class="obc-features">
     {features.map((f) => (
       <li class="obc-feature-item">
         <span class="feature-label">{f.label}</span>
@@ -33,13 +33,13 @@ const techTags = ["STM32H7", "Custom PCB", "Active Guidance", "LoRa Telemetry", 
     ))}
   </ul>
 
-  <div class="obc-tags font-mono">
+  <div class="obc-tags">
     {techTags.map((t) => (
       <span class="obc-tech-tag">{t}</span>
     ))}
   </div>
 
-  <a href="obc" class="obc-deep-link font-mono">
+  <a href="obc" class="obc-deep-link">
     <span>DEEP DIVE →</span>
   </a>
 </div>

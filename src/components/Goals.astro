@@ -42,18 +42,18 @@ const goals: Goal[] = [
 
 <div class="goals-container glass-panel">
   <div class="goals-header">
-    <span class="goals-tag font-mono">MISSION OBJECTIVES</span>
-    <h3 class="goals-title text-glow-cyan">Goals</h3>
+    <span class="goals-tag">MISSION OBJECTIVES</span>
+    <h3 class="goals-title">Goals</h3>
   </div>
 
   <ul class="goals-list">
     {goals.map((g) => (
       <li class="goal-item">
-        <div class="goal-index font-mono">{g.id}</div>
+        <div class="goal-index">{g.id}</div>
         <div class="goal-content">
           <div class="goal-top">
             <span class="goal-title">{g.title}</span>
-            <span class={`goal-badge font-mono tag-${g.tag.toLowerCase()}`}>{g.tag}</span>
+            <span class={`goal-badge tag-${g.tag.toLowerCase()}`}>{g.tag}</span>
           </div>
           <p class="goal-desc">{g.description}</p>
         </div>

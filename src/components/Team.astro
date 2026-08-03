@@ -23,7 +23,7 @@ const teamSize = members.length;
 
 <div class="team-container glass-panel">
   <div class="team-header">
-    <span class="team-tag font-mono">TEAM</span>
+    <span class="team-tag">TEAM</span>
     <h2 class="team-title">Behind Mellotech</h2>
     <p class="team-subtitle">
       We're a growing team of <strong>{teamSize}+</strong> students passionate about
@@ -40,14 +40,14 @@ const teamSize = members.length;
         </div>
         <div class="member-info">
           <span class="member-name">{m.name}</span>
-          <span class="member-role font-mono">{m.role}</span>
+          <span class="member-role">{m.role}</span>
           <p class="member-desc">{m.description}</p>
         </div>
       </div>
     ))}
   </div>
 
-  <div class="team-footer font-mono">
+  <div class="team-footer">
     Want to join them? <a href="join" class="team-link">Get involved →</a>
   </div>
 </div>
@@ -175,7 +175,4 @@ const teamSize = members.length;
     text-decoration: underline;
   }
 
-  .font-mono {
-    font-family: 'Space Grotesk', monospace;
-  }
 </style>

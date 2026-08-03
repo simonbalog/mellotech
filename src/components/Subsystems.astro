@@ -72,7 +72,7 @@ const subsystems: Subsystem[] = [
 
 <div class="subsystems-container">
   <div class="section-header">
-    <span class="sub-tag font-mono">ORGANIZATION STRUCTURE</span>
+    <span class="sub-tag">ORGANIZATION STRUCTURE</span>
     <h3 class="sub-title">Technical Subsystems</h3>
   </div>
 
@@ -81,21 +81,21 @@ const subsystems: Subsystem[] = [
       <div class={`subsystem-card subsystem-${s.status}`}>
         <div class={`card-glow-bar card-glow-${s.status}`}></div>
         <div class="card-top">
-          <span class={`sub-icon sub-icon-${s.status} font-mono`}>{s.icon}</span>
-          <span class={`status-pill status-${s.status} font-mono`}>{s.status.toUpperCase()}</span>
+          <span class={`sub-icon sub-icon-${s.status}`}>{s.icon}</span>
+          <span class={`status-pill status-${s.status}`}>{s.status.toUpperCase()}</span>
         </div>
         <div class="card-body">
-          <span class="sub-code font-mono">[{s.code}]</span>
+          <span class="sub-code">[{s.code}]</span>
           <h4 class="sub-card-title">{s.name}</h4>
           <p class="sub-card-desc">{s.longDesc}</p>
         </div>
-        <div class="tech-tags font-mono">
+        <div class="tech-tags">
           {s.techStack.map((tech) => (
             <span class="tech-tag">{tech}</span>
           ))}
         </div>
         {s.lead && (
-          <div class="sub-lead font-mono">
+          <div class="sub-lead">
             <span class="lead-label">LEAD</span>
             <span class="lead-name">{s.lead}</span>
           </div>
