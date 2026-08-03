@@ -13,23 +13,11 @@
       <p class="partners-status font-mono">LOOKING FOR PARTNERS</p>
       <p class="partners-desc">Join us in driving student aerospace innovations. Contact us to collaborate.</p>
     </div>
-
-    <div class="footer-diagnostic">
-      <h5 class="section-heading font-mono">DIAGNOSTICS</h5>
-      <ul class="diag-list font-mono">
-        <li>COMMS: <span class="status-ok">ONLINE</span></li>
-        <li>TELEMETRY: <span class="status-ok">STANDBY</span></li>
-        <li>OBC LINK: <span class="status-ok">ACTIVE</span></li>
-      </ul>
-    </div>
   </div>
 
   <div class="footer-bottom">
     <div class="copyright font-mono">
       &copy; {new Date().getFullYear()} MELLOTECH. ALL RIGHTS RESERVED.
-    </div>
-    <div class="build-version font-mono">
-      SYS_REV: v0.2-ALPHA
     </div>
   </div>
 </footer>
@@ -45,7 +33,7 @@
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 2fr 2fr 1fr;
+    grid-template-columns: 2fr 2fr;
     gap: 2rem;
     padding-bottom: 1.5rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -96,31 +84,9 @@
     line-height: 1.4;
   }
 
-  .diag-list {
-    list-style: none;
-    font-size: 0.7rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .status-ok {
-    color: var(--accent-emerald);
-    font-weight: bold;
-  }
-
   .footer-bottom {
-    display: flex;
-    justify-content: space-between;
     padding-top: 1rem;
     font-size: 0.65rem;
     color: var(--color-text-muted);
-  }
-
-  @media (max-width: 480px) {
-    .footer-bottom {
-      flex-direction: column;
-      gap: 0.5rem;
-    }
   }
 </style>
