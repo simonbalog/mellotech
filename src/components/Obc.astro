@@ -1,6 +1,6 @@
 ---
 const features = [
-  { label: "MCU", value: "STM32H743 — 480 MHz ARM Cortex-M7" },
+  { label: "MCU", value: "STM32U575VIT6 — ARM Cortex-M33, 2 MB flash" },
   { label: "State Est.", value: "Barometric altitude + 9-axis IMU fusion" },
   { label: "Guidance", value: "Servo-actuated airbrakes for active apogee control" },
   { label: "Telemetry", value: "Live downlink over LoRa" },
@@ -8,7 +8,7 @@ const features = [
   { label: "PCB", value: "Full in-house schematic to layout design" },
 ];
 
-const techTags = ["STM32H7", "Custom PCB", "Active Guidance", "LoRa Telemetry", "FreeRTOS"];
+const techTags = ["STM32U5", "Nucleo Dev", "Custom PCB", "Active Guidance", "LoRa Telemetry"];
 ---
 
 <div class="obc-container glass-panel">
@@ -18,9 +18,9 @@ const techTags = ["STM32H7", "Custom PCB", "Active Guidance", "LoRa Telemetry", 
     <span class="obc-tag">AVIONICS DEEP DIVE</span>
     <h3 class="obc-title">Onboard Computer</h3>
     <p class="obc-lead">
-      Our flight computer is built around the <strong>STM32H743</strong> — a 480 MHz ARM Cortex-M7
-      microcontroller, several times more powerful than what most student teams fly. Every board
-      is designed in-house, from schematic to layout.
+      Our flight computer is built around the <strong>STM32U575VIT6</strong> — an ARM Cortex-M33
+      microcontroller, developed first on a Nucleo board and moving onto a custom PCB for its
+      first flight. Every board is designed in-house, from schematic to layout.
     </p>
   </div>
 

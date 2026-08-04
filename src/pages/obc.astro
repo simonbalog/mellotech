@@ -13,10 +13,9 @@ import Layout from '../layouts/Layout.astro';
       <section class="obc-section">
         <h2 class="obc-heading">Overview</h2>
         <p class="obc-text">
-          Our OBC is built around the <strong>STM32H743</strong> — a 480 MHz ARM Cortex-M7
-          microcontroller with hardware floating point and enough peripheral bandwidth to run
-          sensor fusion, actuator control, telemetry, and high-rate data logging concurrently,
-          in real time, on a single board. Everything downstream of "the rocket needs to fly
+          Our OBC is built around the <strong>STM32U575VIT6</strong> — an ARM Cortex-M33
+          microcontroller with TrustZone, hardware floating point and 2 MB of flash.
+          Everything downstream of "the rocket needs to fly
           itself" runs through this chip.
         </p>
         <p class="obc-text">
@@ -116,12 +115,17 @@ import Layout from '../layouts/Layout.astro';
           </li>
           <li class="obc-status-item">
             <span class="status-working">&#9711;</span>
-            Main OBC — in active development, integrating power, sensing, guidance, and telemetry onto a single flight-ready board
+            Main OBC — firmware running on a Nucleo evaluation board, integrating power, sensing, guidance, and telemetry
+          </li>
+          <li class="obc-status-item">
+            <span class="status-working">&#9711;</span>
+            Custom flight board — the STM32U575VIT6 moving onto a purpose-built PCB for the first flight
           </li>
         </ul>
         <p class="obc-text obc-closing">
-          What ships on Cassiopeia I is the first flight-proven version of this architecture.
-          What we learn flying it becomes the starting point for Cassiopeia II.
+          Cassiopeia I flies with the STM32U575VIT6 on a Nucleo board while the firmware is proven
+          in flight — the custom flight board based on the same chip follows, becoming the starting
+          point for Cassiopeia II.
         </p>
       </section>
 
