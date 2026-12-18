@@ -42,57 +42,122 @@
         </ul>
         <p class="eyebrow">Přidej se</p>
         <h1>Hledáme lidi, kteří chtějí stavět.</h1>
-        <p class="lead">Mellotech je studentský raketový tým. Nemusíš být hotový expert – důležitá je chuť učit se, dělat věci pořádně a dotahovat je do funkční podoby.</p>
+        <p class="lead">Mellotech je studentský raketový tým. Nemusíš být hotový expert – důležitá je chuť učit se, dělat věci pořádně a dotahovat je do funkční podoby. Vyplň formulář a ozveme se ti.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container narrow">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker">Koho hledáme</span>
-            <h2 class="section-title">Role v týmu</h2>
-          </div>
-        </div>
+        <div class="card form-card">
+          <form id="join-form" class="form-grid" action="https://formspree.io/f/meeyaqad" method="POST">
+            <div class="form-group">
+              <label class="form-label" for="name">Jméno *</label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="Tvoje jméno" required autocomplete="name">
+            </div>
 
-        <div class="grid-2">
-          <div class="card">
-            <span class="card-label">Hardware</span>
-            <h3>Avionika / PCB</h3>
-            <p>Návrh desek, napájení, senzory, revize a bring-up. Hodí se zájem o KiCad, elektroniku a měření.</p>
-          </div>
-          <div class="card">
-            <span class="card-label">Software</span>
-            <h3>Embedded firmware</h3>
-            <p>STM32, C, práce se senzory, logování, telemetrie. Hodí se zájem o nízkoúrovňový software a debug.</p>
-          </div>
-          <div class="card">
-            <span class="card-label">Mechanika</span>
-            <h3>Struktury / airframe</h3>
-            <p>CAD, uložení elektroniky, mechanická integrace, výroba a příprava na testy.</p>
-          </div>
-          <div class="card">
-            <span class="card-label">Ground</span>
-            <h3>Telemetrie / ground station</h3>
-            <p>Příjem dat, vizualizace, nástroje pro testování a práci s logy.</p>
-          </div>
-        </div>
+            <div class="form-group">
+              <label class="form-label" for="email">E-mail *</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="tvuj@email.cz" required autocomplete="email">
+            </div>
 
-        <div class="card mt-24">
-          <span class="section-kicker">Jak se ozvat</span>
-          <h2 class="section-title" style="font-size:1.8rem;">Kontakt</h2>
-          <p class="section-desc" style="margin-bottom:18px;">Napiš nám krátce, kdo jsi, co tě baví a do čeho by ses chtěl zapojit. Stačí pár vět.</p>
+            <div class="form-group">
+              <label class="form-label" for="education">Vzdělání *</label>
+              <select id="education" name="education" class="form-input form-select" required>
+                <option value="" disabled selected>Vyber úroveň</option>
+                <option value="zakladni">Základní škola</option>
+                <option value="stredni">Střední škola</option>
+                <option value="vysoka">Vysoká škola</option>
+                <option value="jine">Jiné</option>
+              </select>
+            </div>
 
-          <ul class="clean-list">
-            <li><strong>E-mail (hlavní):</strong> <a href="mailto:bedrich.brezina09@gmail.com" style="color:var(--accent);">bedrich.brezina09@gmail.com</a></li>
-            <li><strong>E-mail (software/web):</strong> <a href="mailto:simon.balog@spseol.cz" style="color:var(--accent);">simon.balog@spseol.cz</a></li>
-            <li><strong>Discord:</strong> <a href="https://discord.gg/NTPgKwrTaH" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">discord.gg/NTPgKwrTaH</a></li>
-            <li><strong>GitHub:</strong> <a href="https://github.com/simonbalog/mellotech" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">github.com/simonbalog/mellotech</a></li>
-          </ul>
+            <fieldset class="form-fieldset">
+              <legend class="form-legend">Nejvíc mě baví</legend>
+              <div class="checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="programming">Programování</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="game-dev">Dělání her</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="electronics">Elektronika obecně</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="arduino">Arduino</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="raspberry">Raspberry Pi</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="3d-print">3D tisk</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="cad">CAD modelování</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="pcb">Návrh PCB</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="aviation">Letectví</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="rocketry">Raketová technika</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="robotics">Robotika</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="ai">Umělá inteligence</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="cybersecurity">Kybernetická bezpečnost</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="networks">Sítě a infrastruktura</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="web">Webový vývoj</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="mobile">Mobilní aplikace</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="embedded">Embedded systémy</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="linux">Linux / OSS</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="physics">Fyzika</label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="math">Matematika</label>
+              </div>
+            </fieldset>
 
-          <div class="hero-actions mt-24">
-            <a class="btn btn-primary" href="mailto:bedrich.brezina09@gmail.com?subject=Mellotech%20%E2%80%93%20chci%20se%20p%C5%99idat">Napsat e-mail</a>
-            <a class="btn btn-outline" href="https://discord.gg/NTPgKwrTaH" target="_blank" rel="noopener noreferrer">Připojit se na Discord</a>
+            <fieldset class="form-fieldset">
+              <legend class="form-legend">Umím / používám</legend>
+              <div class="checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="kicad">KiCad</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="blender">Blender</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="shapr3d">Shapr3D</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="unity">Unity</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="linux">Linux</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="cpp">C / C++</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="python">Python</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="javascript">JavaScript</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="html-css">HTML / CSS</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="freecad">FreeCAD</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="solidworks">SolidWorks</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="fusion360">Fusion 360</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="matlab">MATLAB</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="altium">Altium</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="git">Git</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="docker">Docker</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="react">React</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="nodejs">Node.js</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="latex">LaTeX</label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="openscad">OpenSCAD</label>
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <label class="form-label" for="special">Special skills</label>
+              <input type="text" id="special" name="special" class="form-input" placeholder="Něco, čím se lišíš…">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contribute">Do týmu bych mohl přinést</label>
+              <textarea id="contribute" name="contribute" class="form-input form-textarea" placeholder="Čím bys mohl být užitečný? Např. organizace, grafika, web, testování, dokumentace…" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Řekni nám o sobě</label>
+              <textarea id="message" name="message" class="form-input form-textarea" placeholder="Zkušenosti, nápady, proč se chceš přidat…" rows="4"></textarea>
+            </div>
+
+            <p class="form-note">* povinné pole. Formulář se odešle přes Formspree.</p>
+
+            <button type="submit" class="btn btn-primary form-submit">
+              <span class="submit-text">Odeslat přihlášku</span>
+            </button>
+          </form>
+
+          <div id="form-success" class="form-success" aria-live="polite">
+            <div class="success-icon">✓</div>
+            <h3>Díky za zprávu!</h3>
+            <p>Ozveme se ti co nejdřív. Mezitím se můžeš podívat na <a href="https://discord.gg/NTPgKwrTaH" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Discord</a>.</p>
+          </div>
+
+          <div class="form-alt">
+            <span class="section-kicker">Nebo napiš přímo</span>
+            <ul class="clean-list mt-16">
+              <li><strong>Bedřich Březina</strong> (hlavní kontakt): <a href="mailto:bedrich.brezina09@gmail.com" style="color:var(--accent);">bedrich.brezina09@gmail.com</a></li>
+              <li><strong>Šimon Balog</strong> (software/web): <a href="mailto:simon.balog@spseol.cz" style="color:var(--accent);">simon.balog@spseol.cz</a></li>
+              <li><strong>Discord:</strong> <a href="https://discord.gg/NTPgKwrTaH" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">discord.gg/NTPgKwrTaH</a></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -139,10 +204,42 @@
     (function () {
       var btn = document.querySelector('[data-menu-toggle]');
       var nav = document.querySelector('[data-nav-links]');
-      if (!btn || !nav) return;
-      btn.addEventListener('click', function () {
-        var open = nav.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var open = nav.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+
+      var form = document.getElementById('join-form');
+      var success = document.getElementById('form-success');
+      if (!form) return;
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var submit = form.querySelector('button[type="submit"]');
+        var submitText = form.querySelector('.submit-text');
+        submit.disabled = true;
+        submitText.textContent = 'Odesílám…';
+        try {
+          var res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            form.style.display = 'none';
+            success.classList.add('show');
+            form.reset();
+          } else {
+            alert('Něco se nepovedlo. Zkus to prosím znovu nebo napiš přímo na e-mail.');
+            submit.disabled = false;
+            submitText.textContent = 'Odeslat přihlášku';
+          }
+        } catch (err) {
+          alert('Něco se nepovedlo. Zkus to prosím znovu nebo napiš přímo na e-mail.');
+          submit.disabled = false;
+          submitText.textContent = 'Odeslat přihlášku';
+        }
       });
     })();
   </script>
