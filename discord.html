@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discord | Mellotech</title>
+  <meta name="description" content="Připoj se na Mellotech Discord.">
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+  <meta http-equiv="refresh" content="0; url=https://discord.gg/NTPgKwrTaH">
+  <link rel="canonical" href="https://discord.gg/NTPgKwrTaH">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./index.html" aria-label="Mellotech domů">
+        <img src="./assets/logo-icon.png" alt="" width="38" height="38">
+        <span>MELLOTECH</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-menu-toggle>Menu</button>
+      <ul class="nav-links" id="nav-links" data-nav-links>
+        <li><a href="./index.html">Domů</a></li>
+        <li><a href="./obc.html">OBC</a></li>
+        <li><a href="./join.html">Přidej se</a></li>
+        <li><a href="https://github.com/simonbalog/mellotech" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="./join.html" class="btn-nav">Kontakt</a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container narrow" style="text-align:center;">
+        <p class="eyebrow" style="justify-content:center;">Discord</p>
+        <h1>Přesměrování na Discord…</h1>
+        <p class="lead" style="margin-left:auto;margin-right:auto;">Pokud se nic nestane, klikni na tlačítko níže.</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a class="btn btn-primary" href="https://discord.gg/NTPgKwrTaH" target="_blank" rel="noopener noreferrer">Otevřít Discord</a>
+          <a class="btn btn-outline" href="./index.html">Zpět na web</a>
+        </div>
+        <p class="muted small mt-24">Invite kód: <code class="inline">NTPgKwrTaH</code></p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+        <span>© 2026 Mellotech</span>
+        <span><a href="./index.html">mellotech.space</a></span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.querySelector('[data-menu-toggle]');
+      var nav = document.querySelector('[data-nav-links]');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

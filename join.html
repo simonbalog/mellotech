@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Přidej se | Mellotech</title>
+  <meta name="description" content="Přidej se k Mellotech – studentskému raketovému týmu. Hledáme lidi do avioniky, firmware, mechaniky i pozemního segmentu.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Přidej se | Mellotech">
+  <meta property="og:description" content="Hledáme studenty, kteří chtějí stavět rakety, avioniku a letový software.">
+  <meta property="og:image" content="https://simonbalog.github.io/mellotech/assets/big_logo.png">
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./index.html" aria-label="Mellotech domů">
+        <img src="./assets/logo-icon.png" alt="" width="38" height="38">
+        <span>MELLOTECH</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-menu-toggle>Menu</button>
+      <ul class="nav-links" id="nav-links" data-nav-links>
+        <li><a href="./index.html">Domů</a></li>
+        <li><a href="./obc.html">OBC</a></li>
+        <li><a href="./join.html" class="active">Přidej se</a></li>
+        <li><a href="https://github.com/simonbalog/mellotech" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="./join.html" class="btn-nav">Kontakt</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container narrow">
+        <ul class="breadcrumb">
+          <li><a href="./index.html">Domů</a></li>
+          <li>Přidej se</li>
+        </ul>
+        <p class="eyebrow">Přidej se</p>
+        <h1>Hledáme lidi, kteří chtějí stavět.</h1>
+        <p class="lead">Mellotech je studentský raketový tým. Nemusíš být hotový expert – důležitá je chuť učit se, dělat věci pořádně a dotahovat je do funkční podoby.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Koho hledáme</span>
+            <h2 class="section-title">Role v týmu</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-label">Hardware</span>
+            <h3>Avionika / PCB</h3>
+            <p>Návrh desek, napájení, senzory, revize a bring-up. Hodí se zájem o KiCad, elektroniku a měření.</p>
+          </div>
+          <div class="card">
+            <span class="card-label">Software</span>
+            <h3>Embedded firmware</h3>
+            <p>STM32, C, práce se senzory, logování, telemetrie. Hodí se zájem o nízkoúrovňový software a debug.</p>
+          </div>
+          <div class="card">
+            <span class="card-label">Mechanika</span>
+            <h3>Struktury / airframe</h3>
+            <p>CAD, uložení elektroniky, mechanická integrace, výroba a příprava na testy.</p>
+          </div>
+          <div class="card">
+            <span class="card-label">Ground</span>
+            <h3>Telemetrie / ground station</h3>
+            <p>Příjem dat, vizualizace, nástroje pro testování a práci s logy.</p>
+          </div>
+        </div>
+
+        <div class="card mt-24">
+          <span class="section-kicker">Jak se ozvat</span>
+          <h2 class="section-title" style="font-size:1.8rem;">Kontakt</h2>
+          <p class="section-desc" style="margin-bottom:18px;">Napiš nám krátce, kdo jsi, co tě baví a do čeho by ses chtěl zapojit. Stačí pár vět.</p>
+
+          <ul class="clean-list">
+            <li><strong>E-mail (hlavní):</strong> <a href="mailto:bedrich.brezina09@gmail.com" style="color:var(--accent);">bedrich.brezina09@gmail.com</a></li>
+            <li><strong>E-mail (software/web):</strong> <a href="mailto:simon.balog@spseol.cz" style="color:var(--accent);">simon.balog@spseol.cz</a></li>
+            <li><strong>Discord:</strong> <a href="https://discord.gg/NTPgKwrTaH" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">discord.gg/NTPgKwrTaH</a></li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/simonbalog/mellotech" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">github.com/simonbalog/mellotech</a></li>
+          </ul>
+
+          <div class="hero-actions mt-24">
+            <a class="btn btn-primary" href="mailto:bedrich.brezina09@gmail.com?subject=Mellotech%20%E2%80%93%20chci%20se%20p%C5%99idat">Napsat e-mail</a>
+            <a class="btn btn-outline" href="https://discord.gg/NTPgKwrTaH" target="_blank" rel="noopener noreferrer">Připojit se na Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./assets/logo-icon.png" alt="" width="42" height="42">
+            <div>
+              <div class="footer-name">MELLOTECH</div>
+              <p>Studentský raketový tým. Vlastní avionika, firmware a raketové systémy.</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Projekt</h4>
+          <ul class="footer-links">
+            <li><a href="./obc.html">Cassiopeia OBC RevC.1</a></li>
+            <li><a href="https://github.com/simonbalog/mellotech" target="_blank" rel="noopener noreferrer">GitHub (web)</a></li>
+            <li><a href="https://gitlab.com/yspace-rocket/cassiopeia/obc-2.0" target="_blank" rel="noopener noreferrer">GitLab (OBC hardware)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontakt</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:bedrich.brezina09@gmail.com">bedrich.brezina09@gmail.com</a></li>
+            <li><a href="mailto:simon.balog@spseol.cz">simon.balog@spseol.cz</a></li>
+            <li><a href="https://discord.gg/NTPgKwrTaH" target="_blank" rel="noopener noreferrer">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Mellotech</span>
+        <span>Statický HTML web.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('[data-menu-toggle]');
+      var nav = document.querySelector('[data-nav-links]');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

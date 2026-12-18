@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mellotech | Studentský raketový tým</title>
+  <meta name="description" content="Mellotech je studentský raketový tým. Vyvíjíme vlastní avioniku, palubní počítače a rakety – od návrhu PCB po letový firmware.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mellotech | Studentský raketový tým">
+  <meta property="og:description" content="Studentský raketový tým vyvíjející vlastní avioniku, OBC a raketové systémy.">
+  <meta property="og:image" content="https://simonbalog.github.io/mellotech/assets/big_logo.png">
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./index.html" aria-label="Mellotech domů">
+        <img src="./assets/logo-icon.png" alt="" width="38" height="38">
+        <span>MELLOTECH</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-menu-toggle>Menu</button>
+      <ul class="nav-links" id="nav-links" data-nav-links>
+        <li><a href="./index.html" class="active">Domů</a></li>
+        <li><a href="./obc.html">OBC</a></li>
+        <li><a href="./join.html">Přidej se</a></li>
+        <li><a href="https://github.com/simonbalog/mellotech" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="./join.html" class="btn-nav">Kontakt</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Studentský raketový tým</p>
+          <h1>Stavíme rakety.<br><span class="muted-word">Od vlastního PCB po let.</span></h1>
+          <p class="lead">
+            Mellotech je nezávislý studentský tým zaměřený na raketovou avioniku a letové systémy.
+            Navrhujeme vlastní palubní počítače, firmware i podpůrnou elektroniku – s důrazem na
+            pochopitelné řešení, testování a reálné inženýrství.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./obc.html">Prohlédnout OBC RevC.1</a>
+            <a class="btn btn-outline" href="./join.html">Přidej se k týmu</a>
+          </div>
+        </div>
+        <aside class="hero-aside" aria-label="Rychlé informace">
+          <div class="stat-list">
+            <div class="stat">
+              <span class="stat-label">Aktuální projekt</span>
+              <span class="stat-value"><strong>Cassiopeia OBC RevC.1</strong> – vlastní palubní počítač</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Mise</span>
+              <span class="stat-value">Cassiopeia I, cílová apogeum <strong>800 m</strong>, Rokycany</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Zaměření</span>
+              <span class="stat-value">Avionika, embedded firmware, PCB design, telemetrie</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Stav</span>
+              <span class="stat-value">Aktivní vývoj, otevřené pro nové členy a partnery</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">O týmu</span>
+            <h2 class="section-title">Inženýrství, které si umíme obhájit</h2>
+            <p class="section-desc">
+              Nechceme stavět „black box“ z hotových modulů. Cílem je navrhovat vlastní hardware,
+              rozumět jeho chování a postupně ho dovést do skutečného letu.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-label">01 / Hardware</span>
+            <h3>Vlastní elektronika</h3>
+            <p>Navrhujeme vlastní desky v KiCadu – od napájení přes senzory až po telemetrii. Důležitá je pro nás čitelnost návrhu, bring-up a možnost revize.</p>
+          </div>
+          <div class="card">
+            <span class="card-label">02 / Software</span>
+            <h3>Firmware s kontrolou nad detailem</h3>
+            <p>Píšeme embedded software pro STM32. Stavový automat letu, záznam dat, senzory i komunikační linka mají být srozumitelné a testovatelné.</p>
+          </div>
+          <div class="card">
+            <span class="card-label">03 / Tým</span>
+            <h3>Místo, kde se dá růst</h3>
+            <p>Jsme studentský tým. Hledáme lidi, kteří se chtějí učit návrh PCB, firmware, mechaniku nebo pozemní segment – i když ještě nejsou „hotoví“.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="obc">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Aktuální hardware</span>
+            <h2 class="section-title">Cassiopeia OBC RevC.1</h2>
+            <p class="section-desc">
+              Vlastní palubní počítač pro raketu Cassiopeia. Deska spojuje řízení letu, senzory,
+              záznam dat, telemetrii a napájení do jedné platformy.
+            </p>
+          </div>
+          <a class="section-link" href="./obc.html">Detailní specifikace →</a>
+        </div>
+
+        <div class="obc-layout">
+          <div class="obc-visual">
+            <img src="./assets/obc-revc1.jpg" alt="Vizualizace desky Cassiopeia OBC RevC.1" loading="lazy">
+            <p class="fig-caption">Cassiopeia OBC RevC.1 – 3D vizualizace desky (KiCad). Aktuální revize s vyznačeným statusem výroby.</p>
+          </div>
+          <div>
+            <div class="card">
+              <span class="card-label">Board overview</span>
+              <h3>Jedna deska pro let, logování a telemetrii</h3>
+              <p>
+                OBC je postavené kolem STM32U575VIT6. Zároveň řeší napájení ze dvou Li-ion/Li-Po článků,
+                IMU a barometr, GNSS, microSD + flash, LoRa telemetrii, CAN, USB-C a výstupy pro serva.
+              </p>
+
+              <div class="spec-grid">
+                <div class="spec">
+                  <span class="spec-label">MCU</span>
+                  <span class="spec-value">STM32U575VIT6 (Cortex-M33)</span>
+                </div>
+                <div class="spec">
+                  <span class="spec-label">Rozměr</span>
+                  <span class="spec-value">70 × 100 mm, 2 vrstvy</span>
+                </div>
+                <div class="spec">
+                  <span class="spec-label">Napájení</span>
+                  <span class="spec-value">2× Li-ion/Li-Po, OR-ing, USB-C VBUS</span>
+                </div>
+                <div class="spec">
+                  <span class="spec-label">Senzory</span>
+                  <span class="spec-value">BMI088, BME280, u-blox MAX-M10S</span>
+                </div>
+                <div class="spec">
+                  <span class="spec-label">Záznam</span>
+                  <span class="spec-value">microSD + W25Q128JV SPI flash</span>
+                </div>
+                <div class="spec">
+                  <span class="spec-label">Telemetrie / I/O</span>
+                  <span class="spec-value">LoRa RA-02, CAN, 5× servo PWM</span>
+                </div>
+              </div>
+
+              <div class="tag-row">
+                <span class="tag accent">STM32U5</span>
+                <span class="tag accent">KiCad</span>
+                <span class="tag">LoRa 433 MHz</span>
+                <span class="tag">GNSS</span>
+                <span class="tag warn">RevC.1 bring-up</span>
+              </div>
+            </div>
+
+            <div class="notice mt-16">
+              <p><strong>Stav RevC.1:</strong> deska má ověřený výrobní balík, ale před osazením a prvním zapnutím je potřeba projít kritické bring-up kroky (VSERVO rail, osazení krystalů a kondenzátorů).</p>
+              <p class="small" style="margin-top:8px; color:#ecdcc8;">Detaily jsou veřejně popsané na stránce <a href="./obc.html" style="color:#fff;">OBC</a> a v repozitáři projektu.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="mission">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Mise a roadmapa</span>
+            <h2 class="section-title">Kam míříme</h2>
+            <p class="section-desc">Postupujeme po krocích: nejdřív spolehlivá avionika a pozemní testy, potom letová demonstrace a další iterace.</p>
+          </div>
+        </div>
+
+        <div class="mission-list">
+          <div class="mission-row">
+            <div class="mission-id">M-01</div>
+            <div>
+              <h3>Cassiopeia I – první let</h3>
+              <p>Suborbitální demonstrační let s vlastním OBC. Cíl: ověřit telemetrii, záznam dat, stavový automat letu a integraci palubních systémů. Cílové apogeum 800 m, lokalita Rokycany.</p>
+            </div>
+            <span class="status active">Aktivní vývoj</span>
+          </div>
+
+          <div class="mission-row">
+            <div class="mission-id">M-02</div>
+            <div>
+              <h3>Cassiopeia OBC RevC.1 – bring-up a validace</h3>
+              <p>Oživení revize C.1, kontrola napájecích větví, senzorů, záznamu a rádiové linky. Dokumentované kritické úpravy před prvním zapnutím.</p>
+            </div>
+            <span class="status active">Bring-up</span>
+          </div>
+
+          <div class="mission-row">
+            <div class="mission-id">M-03</div>
+            <div>
+              <h3>Cassiopeia II – soutěžní iterace</h3>
+              <p>Další raketa navázaná na ověřenou avioniku. Cíl: soutěžní let na Czech Rocket Challenge s vyšší úrovní integrace.</p>
+            </div>
+            <span class="status planned">Plánováno</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="subsystems">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Technické oblasti</span>
+            <h2 class="section-title">Na čem pracujeme</h2>
+            <p class="section-desc">Tým je malý, ale záměrně pokrývá celé jádro raketového systému.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-label">SOF / Flight software</span>
+            <h3>Letový firmware</h3>
+            <p>Bare-metal C firmware pro STM32, stavový automat letu, práce se senzory, logování, telemetrie a pozemní nástroje.</p>
+            <div class="tag-row">
+              <span class="tag">C</span><span class="tag">STM32 HAL</span><span class="tag">Python tooling</span>
+            </div>
+          </div>
+          <div class="card">
+            <span class="card-label">HAR / Avionika</span>
+            <h3>Avionika a PCB</h3>
+            <p>Návrh palubních desek, napájecí topologie, integrace senzorů, rádiové linky a příprava podklady pro výrobu a osazení.</p>
+            <div class="tag-row">
+              <span class="tag">KiCad</span><span class="tag">STM32U5</span><span class="tag">Bring-up</span>
+            </div>
+          </div>
+          <div class="card">
+            <span class="card-label">STR / Struktury</span>
+            <h3>Mechanika a airframe</h3>
+            <p>Návrh draku, uložení avioniky, propojení subsystémů a příprava konstrukce pro montáž a servis.</p>
+            <div class="tag-row">
+              <span class="tag">CAD</span><span class="tag">Integrace</span>
+            </div>
+          </div>
+          <div class="card">
+            <span class="card-label">GND / Ground segment</span>
+            <h3>Telemetrie a pozemní stanice</h3>
+            <p>Příjem dat, vizualizace, logy a nástroje pro testování na zemi před samotným letem.</p>
+            <div class="tag-row">
+              <span class="tag">LoRa</span><span class="tag">Ground station</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Tým</span>
+            <h2 class="section-title">Lidé za Mellotechem</h2>
+            <p class="section-desc">Malý core tým, který staví základ projektu. Další lidé jsou vítaní – od elektroniky přes software až po mechaniku.</p>
+          </div>
+          <a class="section-link" href="./join.html">Přidej se →</a>
+        </div>
+
+        <div class="team-grid">
+          <div class="card person">
+            <div class="avatar" aria-hidden="true">BB</div>
+            <div>
+              <h3>Bedřich Březina</h3>
+              <span class="role">Avionika, hardware, koordinace</span>
+              <p>Architektura palubní elektroniky, návrh desek, power management, integrace systému a koordinace týmu.</p>
+            </div>
+          </div>
+          <div class="card person">
+            <div class="avatar" aria-hidden="true">ŠB</div>
+            <div>
+              <h3>Šimon Balog</h3>
+              <span class="role">Software, telemetrie, web</span>
+              <p>Letový firmware, práce se senzory, telemetrie, pozemní nástroje a webová prezentace projektu.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="partners">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Spolupráce</span>
+            <h2 class="section-title">Hledáme partnery</h2>
+            <p class="section-desc">Podpora ve formě komponent, výroby PCB, měřicí techniky nebo mentoringu má u studentského projektu přímý dopad.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-label">Proč</span>
+            <h3>Reálný engineering</h3>
+            <p>Podpora nejde do prezentací, ale do návrhu, testování a výroby funkčního hardwaru.</p>
+          </div>
+          <div class="card">
+            <span class="card-label">Co nabízíme</span>
+            <h3>Viditelná spolupráce</h3>
+            <p>Zmínka na webu a v materiálech projektu, logo na raketě podle domluvy a otevřený technický příběh.</p>
+          </div>
+          <div class="card">
+            <span class="card-label">Kontakt</span>
+            <h3>Ozvěte se nám</h3>
+            <p>Nejrychleji e-mailem: <a href="mailto:bedrich.brezina09@gmail.com" style="color:var(--accent);">bedrich.brezina09@gmail.com</a>. Rádi pošleme přehled projektu a aktuální potřeby.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./assets/logo-icon.png" alt="" width="42" height="42">
+            <div>
+              <div class="footer-name">MELLOTECH</div>
+              <p>Studentský raketový tým. Vlastní avionika, firmware a raketové systémy.</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Projekt</h4>
+          <ul class="footer-links">
+            <li><a href="./obc.html">Cassiopeia OBC RevC.1</a></li>
+            <li><a href="https://github.com/simonbalog/mellotech" target="_blank" rel="noopener noreferrer">GitHub (web)</a></li>
+            <li><a href="https://gitlab.com/yspace-rocket/cassiopeia/obc-2.0" target="_blank" rel="noopener noreferrer">GitLab (OBC hardware)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontakt</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:bedrich.brezina09@gmail.com">bedrich.brezina09@gmail.com</a></li>
+            <li><a href="mailto:simon.balog@spseol.cz">simon.balog@spseol.cz</a></li>
+            <li><a href="https://discord.gg/NTPgKwrTaH" target="_blank" rel="noopener noreferrer">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Mellotech</span>
+        <span>Statický HTML web. Hostování: GitHub Pages / GitLab Pages.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('[data-menu-toggle]');
+      var nav = document.querySelector('[data-nav-links]');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

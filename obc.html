@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cassiopeia OBC RevC.1 | Mellotech</title>
+  <meta name="description" content="Cassiopeia OBC RevC.1 – vlastní palubní počítač Mellotech. Specifikace, stav revize a kritické bring-up poznámky.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cassiopeia OBC RevC.1 | Mellotech">
+  <meta property="og:description" content="Vlastní palubní počítač pro raketu Cassiopeia: STM32U5, senzory, GNSS, LoRa, záznam dat a power management.">
+  <meta property="og:image" content="https://simonbalog.github.io/mellotech/assets/obc-revc1.jpg">
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./index.html" aria-label="Mellotech domů">
+        <img src="./assets/logo-icon.png" alt="" width="38" height="38">
+        <span>MELLOTECH</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-menu-toggle>Menu</button>
+      <ul class="nav-links" id="nav-links" data-nav-links>
+        <li><a href="./index.html">Domů</a></li>
+        <li><a href="./obc.html" class="active">OBC</a></li>
+        <li><a href="./join.html">Přidej se</a></li>
+        <li><a href="https://github.com/simonbalog/mellotech" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="./join.html" class="btn-nav">Kontakt</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <ul class="breadcrumb">
+          <li><a href="./index.html">Domů</a></li>
+          <li>OBC</li>
+        </ul>
+        <p class="eyebrow">Palubní počítač</p>
+        <h1>Cassiopeia OBC RevC.1</h1>
+        <p class="lead">Vlastní letový počítač pro raketu Cassiopeia. Jeden board integruje MCU, napájení, senzory, GNSS, záznam dat, rádiovou telemetrii a rozhraní pro aktuátory.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://gitlab.com/yspace-rocket/cassiopeia/obc-2.0" target="_blank" rel="noopener noreferrer">Hardware repozitář (GitLab)</a>
+          <a class="btn btn-outline" href="./index.html#mission">Zpět na misi</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container obc-layout">
+        <div class="obc-visual">
+          <img src="./assets/obc-revc1.jpg" alt="Vizualizace Cassiopeia OBC RevC.1" loading="lazy">
+          <p class="fig-caption">Vizualizace RevC.1. Rozměr desky 70 × 100 mm, 2 vrstvy. Zdroj: KiCad výstup projektu.</p>
+        </div>
+        <div>
+          <span class="section-kicker">Přehled</span>
+          <h2 class="section-title" style="font-size:2rem;">Co deska řeší</h2>
+          <p class="section-desc" style="margin-bottom:18px;">
+            OBC je navržené jako kompaktní základ pro demonstrační let Cassiopeia I. Místo řetězce modulů
+            dává klíčové funkce na jednu desku, kterou umíme opravovat, měřit a iterovat.
+          </p>
+          <ul class="clean-list">
+            <li><strong>Řízení letu:</strong> STM32U575VIT6, SWD debug, USB-C (DFU/CDC), stavová LED, boot/reset tlačítka.</li>
+            <li><strong>Napájení:</strong> 2× Li-ion/Li-Po vstup (VBAT1/VBAT2), LM74701-Q1 ideal-diode OR-ing, TPS563201 3.3V buck.</li>
+            <li><strong>Senzory:</strong> BMI088 (akcelerometr + gyroskop), BME280 (tlak/teplota), u-blox MAX-M10S GNSS.</li>
+            <li><strong>Data:</strong> microSD slot + W25Q128JV externí SPI flash pro logování.</li>
+            <li><strong>Komunikace:</strong> LoRa RA-02 (SPI), CAN (TCAN332), I2C/UART rozšíření.</li>
+            <li><strong>Aktuátory:</strong> PCA9685 PWM driver pro 5× servo výstup (VSERVO rail).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Specifikace</span>
+            <h2 class="section-title">Technické parametry</h2>
+            <p class="section-desc">Souhrn vychází z aktuální dokumentace a výrobních podkladů revize RevC.1.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Oblast</th>
+                <th>Parametr</th>
+                <th>Poznámka</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>MCU</strong></td><td>STM32U575VIT6</td><td>Cortex-M33, LQFP100</td></tr>
+              <tr><td><strong>Hodiny</strong></td><td>HSE 8 MHz + LSE 32.768 kHz</td><td>Y1: ECS-80-20-33-JEN-TR3, Y2: ABS07-32.768KHZ-9-T</td></tr>
+              <tr><td><strong>Napájení</strong></td><td>2× Li-ion/Li-Po (VBAT1/VBAT2)</td><td>Ideal-diode OR-ing (LM74701-Q1 + SQJQ480E)</td></tr>
+              <tr><td><strong>3.3V rail</strong></td><td>TPS563201 buck</td><td>Logika, MCU, senzory, LoRa, CAN</td></tr>
+              <tr><td><strong>VSERVO</strong></td><td>Externí 5V BEC</td><td>Pro RevC.1 <strong>U1/L1 neosazovat</strong>, viz bring-up</td></tr>
+              <tr><td><strong>IMU</strong></td><td>Bosch BMI088</td><td>16g akcelerometr + 2000°/s gyroskop</td></tr>
+              <tr><td><strong>Barometr</strong></td><td>Bosch BME280</td><td>Tlak a teplota pro výšku/telemetrii</td></tr>
+              <tr><td><strong>GNSS</strong></td><td>u-blox MAX-M10S</td><td>UART, aktivní anténní napájení, PPS</td></tr>
+              <tr><td><strong>Úložiště</strong></td><td>microSD + W25Q128JV</td><td>SDMMC + SPI flash</td></tr>
+              <tr><td><strong>Radio</strong></td><td>Ra-02 (SX1278), 433 MHz</td><td>SPI, SMA konektor</td></tr>
+              <tr><td><strong>CAN</strong></td><td>TCAN332DR</td><td>JST-GH SM04B-GHS-TB</td></tr>
+              <tr><td><strong>Servo výstupy</strong></td><td>5× PWM přes PCA9685</td><td>Dedicated VSERVO rail</td></tr>
+              <tr><td><strong>Rozhraní</strong></td><td>USB-C, SWD, I2C, UART, GPIO</td><td>USB ESD ochrana, DFU/CDC</td></tr>
+              <tr><td><strong>PCB</strong></td><td>70 × 100 mm, 2-layer</td><td>4× M3 montážní otvory</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">RevC.1 bring-up</span>
+            <h2 class="section-title">Kritické poznámky před prvním zapnutím</h2>
+            <p class="section-desc">RevC.1 je použitelná pro bring-up, ale pouze s níže uvedenými opatřeními. Informace jsou zkrácený přehled; autoritou je repozitář OBC.</p>
+          </div>
+        </div>
+
+        <div class="notice">
+          <p><strong>Nepouštět VSERVO přes interní buck U1/L1.</strong></p>
+          <ul>
+            <li><code class="inline">U1</code> (TPS62933DRLR) a <code class="inline">L1</code> (4.7 µH) <strong>neosazovat</strong> (DNP).</li>
+            <li>Serva napájet externím 5V BEC (≥ 3 A) na <code class="inline">J4–J8 pin 2</code> (+5V), GND na <code class="inline">pin 1</code>.</li>
+            <li>Společná zem BEC a OBC je povinná. BEC nedávat na VBAT vstupy. 12V na OBC nepřipojovat.</li>
+            <li>Externí 5V připojovat až po kontrole, že <code class="inline">U1/L1</code> nejsou osazeny.</li>
+          </ul>
+        </div>
+
+        <div class="grid-2 mt-16">
+          <div class="notice">
+            <p><strong>HSE krystal Y1 (8 MHz)</strong></p>
+            <ul>
+              <li>Použít <code class="inline">ECS-80-20-33-JEN-TR3</code> (CL 20 pF, 3225, pin 1/3 aktivní).</li>
+              <li><code class="inline">C16/C39</code> musí být <strong>33 pF C0G/NP0</strong> (ne 10 pF).</li>
+              <li>Y1 neotáčet, orientace je správná.</li>
+            </ul>
+          </div>
+          <div class="notice">
+            <p><strong>LSE krystal Y2 (32.768 kHz)</strong></p>
+            <ul>
+              <li>Použít <code class="inline">ABS07-32.768KHZ-9-T</code> (CL 9 pF, 2-SMD).</li>
+              <li>Osadit <strong>diagonálně</strong> na KiCad pad 1 (PC15) a pad 2 (PC14); nožičky na padech 3/4 nechat ve vzduchu.</li>
+              <li><code class="inline">C40/C41</code> musí být <strong>10 pF C0G/NP0</strong> (ne 18 pF / ne 12 pF).</li>
+              <li>Alternativa: Y2/C40/C41/C29 neosadit a LSE vypnout ve firmware (čas z GPS).</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="muted small mt-24">Kompletní postup: <a href="https://gitlab.com/yspace-rocket/cassiopeia/obc-2.0/-/blob/main/docs/bringup.md" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">docs/bringup.md</a> v repozitáři OBC. Při rozporu platí netlist/PCB/BOM v repozitáři, ne web.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./assets/logo-icon.png" alt="" width="42" height="42">
+            <div>
+              <div class="footer-name">MELLOTECH</div>
+              <p>Studentský raketový tým. Vlastní avionika, firmware a raketové systémy.</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Projekt</h4>
+          <ul class="footer-links">
+            <li><a href="./obc.html">Cassiopeia OBC RevC.1</a></li>
+            <li><a href="https://github.com/simonbalog/mellotech" target="_blank" rel="noopener noreferrer">GitHub (web)</a></li>
+            <li><a href="https://gitlab.com/yspace-rocket/cassiopeia/obc-2.0" target="_blank" rel="noopener noreferrer">GitLab (OBC hardware)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontakt</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:bedrich.brezina09@gmail.com">bedrich.brezina09@gmail.com</a></li>
+            <li><a href="mailto:simon.balog@spseol.cz">simon.balog@spseol.cz</a></li>
+            <li><a href="https://discord.gg/NTPgKwrTaH" target="_blank" rel="noopener noreferrer">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Mellotech</span>
+        <span>Statický HTML web.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('[data-menu-toggle]');
+      var nav = document.querySelector('[data-nav-links]');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

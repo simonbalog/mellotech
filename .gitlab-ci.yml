@@ -1,13 +1,12 @@
-image: node:lts
+image: alpine:latest
 
 pages:
-  cache:
-    paths:
-      - node_modules/
+  stage: deploy
   script:
-    - npm install
-    - npm run build
-    - mv dist public
+    - mkdir -p public
+    - cp index.html obc.html join.html discord.html styles.css public/
+    - cp -r assets public/assets
+    - touch public/.nojekyll
   artifacts:
     paths:
       - public
