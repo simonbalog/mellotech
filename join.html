@@ -49,100 +49,113 @@
     <section class="section">
       <div class="container narrow">
         <div class="card form-card">
+          <div class="form-top">
+            <h2>Přihláška do týmu</h2>
+            <p>Zabere to pár minut. Stačí vyplnit základ a vybrat, co tě baví.</p>
+          </div>
+
           <form id="join-form" class="form-grid" action="https://formspree.io/f/meeyaqad" method="POST">
-            <div class="form-group">
-              <label class="form-label" for="name">Jméno *</label>
-              <input type="text" id="name" name="name" class="form-input" placeholder="Tvoje jméno" required autocomplete="name">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="email">E-mail *</label>
-              <input type="email" id="email" name="email" class="form-input" placeholder="tvuj@email.cz" required autocomplete="email">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="education">Vzdělání *</label>
-              <select id="education" name="education" class="form-input form-select" required>
-                <option value="" disabled selected>Vyber úroveň</option>
-                <option value="zakladni">Základní škola</option>
-                <option value="stredni">Střední škola</option>
-                <option value="vysoka">Vysoká škola</option>
-                <option value="jine">Jiné</option>
-              </select>
-            </div>
-
-            <fieldset class="form-fieldset">
-              <legend class="form-legend">Nejvíc mě baví</legend>
-              <div class="checkbox-grid">
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="programming">Programování</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="game-dev">Dělání her</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="electronics">Elektronika obecně</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="arduino">Arduino</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="raspberry">Raspberry Pi</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="3d-print">3D tisk</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="cad">CAD modelování</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="pcb">Návrh PCB</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="aviation">Letectví</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="rocketry">Raketová technika</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="robotics">Robotika</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="ai">Umělá inteligence</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="cybersecurity">Kybernetická bezpečnost</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="networks">Sítě a infrastruktura</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="web">Webový vývoj</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="mobile">Mobilní aplikace</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="embedded">Embedded systémy</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="linux">Linux / OSS</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="physics">Fyzika</label>
-                <label class="checkbox-item"><input type="checkbox" name="interests" value="math">Matematika</label>
+            <div class="form-section">
+              <p class="form-section-title">Základ</p>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="name">Jméno <span class="req">*</span></label>
+                  <input type="text" id="name" name="name" class="form-input" placeholder="Tvoje jméno" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="email">E-mail <span class="req">*</span></label>
+                  <input type="email" id="email" name="email" class="form-input" placeholder="tvuj@email.cz" required autocomplete="email">
+                </div>
               </div>
-            </fieldset>
-
-            <fieldset class="form-fieldset">
-              <legend class="form-legend">Umím / používám</legend>
-              <div class="checkbox-grid">
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="kicad">KiCad</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="blender">Blender</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="shapr3d">Shapr3D</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="unity">Unity</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="linux">Linux</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="cpp">C / C++</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="python">Python</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="javascript">JavaScript</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="html-css">HTML / CSS</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="freecad">FreeCAD</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="solidworks">SolidWorks</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="fusion360">Fusion 360</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="matlab">MATLAB</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="altium">Altium</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="git">Git</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="docker">Docker</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="react">React</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="nodejs">Node.js</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="latex">LaTeX</label>
-                <label class="checkbox-item"><input type="checkbox" name="skills" value="openscad">OpenSCAD</label>
+              <div class="form-group">
+                <label class="form-label" for="education">Vzdělání <span class="req">*</span></label>
+                <select id="education" name="education" class="form-input form-select" required>
+                  <option value="" disabled selected>Vyber úroveň</option>
+                  <option value="zakladni">Základní škola</option>
+                  <option value="stredni">Střední škola</option>
+                  <option value="vysoka">Vysoká škola</option>
+                  <option value="jine">Jiné</option>
+                </select>
               </div>
-            </fieldset>
-
-            <div class="form-group">
-              <label class="form-label" for="special">Special skills</label>
-              <input type="text" id="special" name="special" class="form-input" placeholder="Něco, čím se lišíš…">
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="contribute">Do týmu bych mohl přinést</label>
-              <textarea id="contribute" name="contribute" class="form-input form-textarea" placeholder="Čím bys mohl být užitečný? Např. organizace, grafika, web, testování, dokumentace…" rows="3"></textarea>
+            <div class="form-section">
+              <p class="form-section-title">Nejvíc mě baví</p>
+              <p class="form-hint" style="margin-bottom:14px;">Vyber cokoli, co tě zajímá. Nemusíš to umět profesionálně.</p>
+              <div class="checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="programming"><span>Programování</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="electronics"><span>Elektronika</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="pcb"><span>Návrh PCB</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="embedded"><span>Embedded systémy</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="rocketry"><span>Raketová technika</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="aviation"><span>Letectví</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="robotics"><span>Robotika</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="cad"><span>CAD modelování</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="3d-print"><span>3D tisk</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="arduino"><span>Arduino</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="raspberry"><span>Raspberry Pi</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="web"><span>Webový vývoj</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="linux"><span>Linux / OSS</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="ai"><span>AI / ML</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="cybersecurity"><span>Kyberbezpečnost</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="networks"><span>Sítě a infrastruktura</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="mobile"><span>Mobilní aplikace</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="game-dev"><span>Dělání her</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="physics"><span>Fyzika</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="interests" value="math"><span>Matematika</span></label>
+              </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="message">Řekni nám o sobě</label>
-              <textarea id="message" name="message" class="form-input form-textarea" placeholder="Zkušenosti, nápady, proč se chceš přidat…" rows="4"></textarea>
+            <div class="form-section">
+              <p class="form-section-title">Umím / používám</p>
+              <p class="form-hint" style="margin-bottom:14px;">Nástroje nebo jazyky, se kterými už máš zkušenost.</p>
+              <div class="checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="kicad"><span>KiCad</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="altium"><span>Altium</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="cpp"><span>C / C++</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="python"><span>Python</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="javascript"><span>JavaScript</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="html-css"><span>HTML / CSS</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="react"><span>React</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="nodejs"><span>Node.js</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="git"><span>Git</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="linux"><span>Linux</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="docker"><span>Docker</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="fusion360"><span>Fusion 360</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="solidworks"><span>SolidWorks</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="freecad"><span>FreeCAD</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="openscad"><span>OpenSCAD</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="shapr3d"><span>Shapr3D</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="blender"><span>Blender</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="unity"><span>Unity</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="matlab"><span>MATLAB</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="latex"><span>LaTeX</span></label>
+              </div>
             </div>
 
-            <p class="form-note">* povinné pole. Formulář se odešle přes Formspree.</p>
+            <div class="form-section">
+              <p class="form-section-title">O tobě</p>
+              <div class="form-group">
+                <label class="form-label" for="special">Special skills</label>
+                <p class="form-hint">Něco specifického, čím se lišíš.</p>
+                <input type="text" id="special" name="special" class="form-input" placeholder="Např. pájení SMD, práce s oscilačkem, CFD, video…">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contribute">Do týmu bych mohl/a přinést</label>
+                <textarea id="contribute" name="contribute" class="form-input form-textarea" placeholder="Čím bys mohl být užitečný? Organizace, grafika, web, testování, dokumentace…" rows="3"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="message">Ještě něco o tobě</label>
+                <textarea id="message" name="message" class="form-input form-textarea" placeholder="Zkušenosti, projekty, proč se chceš přidat, na čem bys chtěl pracovat…" rows="4"></textarea>
+              </div>
+            </div>
 
-            <button type="submit" class="btn btn-primary form-submit">
-              <span class="submit-text">Odeslat přihlášku</span>
-            </button>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary form-submit">
+                <span class="submit-text">Odeslat přihlášku</span>
+              </button>
+              <p class="form-note">* povinné pole. Odeslání proběhne přes Formspree.</p>
+            </div>
           </form>
 
           <div id="form-success" class="form-success" aria-live="polite">
@@ -152,12 +165,24 @@
           </div>
 
           <div class="form-alt">
-            <span class="section-kicker">Nebo napiš přímo</span>
-            <ul class="clean-list mt-16">
-              <li><strong>Bedřich Březina</strong> (hlavní kontakt): <a href="mailto:bedrich.brezina09@gmail.com" style="color:var(--accent);">bedrich.brezina09@gmail.com</a></li>
-              <li><strong>Šimon Balog</strong> (software/web): <a href="mailto:simon.balog@spseol.cz" style="color:var(--accent);">simon.balog@spseol.cz</a></li>
-              <li><strong>Discord:</strong> <a href="https://discord.gg/NTPgKwrTaH" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">discord.gg/NTPgKwrTaH</a></li>
-            </ul>
+            <p class="section-kicker">Nebo napiš přímo</p>
+            <div class="contact-cards">
+              <div class="contact-card">
+                <span class="label">Hlavní kontakt</span>
+                <span class="value">Bedřich Březina</span>
+                <a href="mailto:bedrich.brezina09@gmail.com">bedrich.brezina09@gmail.com</a>
+              </div>
+              <div class="contact-card">
+                <span class="label">Software / web</span>
+                <span class="value">Šimon Balog</span>
+                <a href="mailto:simon.balog@spseol.cz">simon.balog@spseol.cz</a>
+              </div>
+              <div class="contact-card">
+                <span class="label">Komunita</span>
+                <span class="value">Discord</span>
+                <a href="https://discord.gg/NTPgKwrTaH" target="_blank" rel="noopener noreferrer">discord.gg/NTPgKwrTaH</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
