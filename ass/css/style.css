@@ -1,0 +1,756 @@
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../fnt/PlusJakartaSans-VariableFont_wght.ttf") format("truetype");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ==========================================================
+   NASTAVENÍ – měň hlavně tady
+   ========================================================== */
+:root {
+    /* BARVY (jen 5 barev) */
+    --black: #0b0d0f;
+    --dark-gray: #22262a;
+    --light-gray: #b8c2c7;
+    --white: #f4f7f8;
+    --cyan: #a8a051;
+
+    /* ROZLOŽENÍ (px) */
+    --page-width: 980px;      /* šířka hlavní listy */
+    --page-pad-x: 14px;
+    --page-pad-y: 10px;
+    --main-pad: 10px;
+
+    /* Vnitřní sloupce uvnitř hlavní listy */
+    --inner-left-width: 130px;
+    --inner-mid-width: 1.35fr;
+    --inner-right-width: 1fr;
+    --inner-gap: 10px;
+
+    /* Velikosti prvků */
+    --logo-width: 320px;
+    --badge-width: 88px;
+    --badge-height: 31px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    height: 100vh;
+    overflow: hidden; /* stránka se NESMÍ posouvat ani nahoru/dolů, ani do strany */
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Plus Jakarta Sans", Verdana, sans-serif;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--white);
+    background-color: var(--black);
+    /* cyan zleva (vytrácí se k levému okraji hlavní listy) + bílá zprava (slabě, až k pravému okraji hlavní listy) */
+    background-image:
+        linear-gradient(90deg,
+            var(--glow-cyan, color-mix(in srgb, var(--cyan) 12%, transparent)) 0%,
+            color-mix(in srgb, var(--cyan) 0%, transparent) calc(50% - (var(--page-width) / 2)),
+            color-mix(in srgb, var(--white) 0%, transparent) calc(50% + (var(--page-width) / 2)),
+            var(--glow-white, color-mix(in srgb, var(--white) 8%, transparent)) 100%
+        ),
+        url("../img/background.jpg");
+    background-size: cover, var(--bg-tile-size, 520px);
+    background-repeat: no-repeat, repeat;
+    background-position: center, top left;
+    padding: var(--page-pad-y) var(--page-pad-x);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--white);
+    text-decoration: underline;
+}
+
+p + p {
+    margin-top: 0.4em;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Utility */
+.sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+    border: 0;
+}
+
+.tiny-note {
+    margin-top: 6px;
+    font-family: "Courier New", monospace;
+    font-size: 0.64rem;
+    color: var(--light-gray);
+    line-height: 1.35;
+}
+
+.page {
+    max-width: var(--page-width);
+    height: calc(100vh - (var(--page-pad-y) * 2));
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: visible; /* UFO mohou přesahovat levý okraj listy */
+}
+
+/* Hlavička / logo */
+.site-header {
+    text-align: center;
+    margin-bottom: 4px;
+    padding-top: 0;
+    flex: 0 0 auto;
+}
+
+.hero-logo {
+    width: min(100%, var(--logo-width));
+    height: auto;
+    margin: 0 auto;
+    filter:
+        drop-shadow(0 0 1px var(--white))
+        drop-shadow(0 0 8px var(--cyan));
+}
+
+.header-tagline {
+    margin-top: 2px;
+    font-family: "Courier New", monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: lowercase;
+    color: var(--light-gray);
+}
+
+/* UFO v popředí – pozicované vůči hlavní listě */
+.ufo-deco {
+    position: absolute;
+    z-index: 20;
+    height: auto;
+    pointer-events: none; /* dekorace nezakrývá klikání */
+    filter: drop-shadow(0 4px 10px var(--black));
+}
+
+.ufo-left {
+    width: var(--ufo-width);
+    left: calc(-1 * var(--ufo-out));
+    top: var(--ufo-y);
+    transform: rotate(var(--ufo-rotate));
+}
+
+.ufo-sit {
+    width: var(--ufo1-width);
+    left: calc(-1 * var(--ufo1-out));
+    top: var(--ufo1-y);
+    transform: rotate(var(--ufo1-rotate));
+}
+
+/* Hlavní list (jediný panel) */
+.main-box {
+    position: relative;
+    background: var(--black);
+    border: 2px solid var(--cyan);
+    padding: var(--main-pad);
+    min-width: 0;
+    flex: 1 1 auto; /* roztáhne se od shora dolů */
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: -2px -2px 8px -2px;
+    padding: 4px 8px;
+    background: var(--dark-gray);
+    border: 1px solid var(--light-gray);
+    font-family: "Courier New", monospace;
+    font-size: 0.66rem;
+    color: var(--white);
+    flex: 0 0 auto;
+}
+
+.window-dots {
+    display: inline-flex;
+    gap: 4px;
+    min-width: 36px;
+}
+
+.window-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--light-gray);
+    border: 1px solid var(--black);
+}
+
+.window-dots span:nth-child(3) {
+    background: var(--cyan);
+}
+
+.window-title {
+    letter-spacing: 0.06em;
+    text-transform: lowercase;
+}
+
+.window-side {
+    color: var(--cyan);
+    min-width: 36px;
+    text-align: right;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    background: var(--dark-gray);
+    border: 1px solid var(--cyan);
+    padding: 4px 10px;
+    margin-bottom: 8px;
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    font-size: 0.76rem;
+    flex: 0 0 auto;
+}
+
+.top-nav {
+    color: var(--white);
+    text-align: center;
+}
+
+.top-nav a { color: var(--white); }
+.top-nav a:hover { color: var(--cyan); text-decoration: none; }
+.nav-sep { color: var(--light-gray); }
+
+/* Vnitřní mřížka hlavní listy – roztáhne se až k chatu */
+.inner-grid {
+    display: grid;
+    grid-template-columns: var(--inner-left-width) minmax(0, 1fr);
+    gap: var(--inner-gap);
+    align-items: stretch;
+    flex: 1 1 auto;
+}
+
+.col-left,
+.col-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--inner-gap);
+    min-width: 0;
+}
+
+.intro-box,
+.info-row {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.link-me {
+    flex: 1 1 auto;
+}
+
+/* Tři informační listy vedle sebe pod úvodem – táhnou se dolů k chatu */
+.info-row {
+    display: grid;
+    grid-template-columns: 1.15fr 1.15fr 0.95fr;
+    gap: var(--inner-gap);
+    align-items: stretch;
+}
+
+.info-row .panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.panel {
+    position: relative;
+    background: var(--dark-gray);
+    border: 1px solid var(--cyan);
+    padding: 6px;
+    min-width: 0;
+}
+
+.panel h1 {
+    font-size: 1.35rem;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 6px;
+}
+
+.panel h2 {
+    font-size: 0.84rem;
+    color: var(--cyan);
+    margin-bottom: 6px;
+    font-family: "Courier New", monospace;
+}
+
+.panel-title-small {
+    margin-bottom: 6px;
+    font-size: 0.74rem !important;
+    text-transform: lowercase;
+}
+
+.eyebrow {
+    font-family: "Courier New", monospace;
+    font-size: 0.64rem;
+    color: var(--cyan);
+    margin-bottom: 2px;
+    text-transform: lowercase;
+}
+
+.intro-box p {
+    font-size: 0.72rem;
+    line-height: 1.3;
+}
+
+.status-line {
+    margin-top: 6px;
+    font-family: "Courier New", monospace;
+    font-size: 0.66rem;
+    color: var(--light-gray);
+    padding-top: 6px;
+    border-top: 1px dashed var(--light-gray);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.sticker-tag {
+    position: absolute;
+    top: -9px;
+    left: 8px;
+    z-index: 5;
+    background: var(--cyan);
+    color: var(--black);
+    font-family: "Courier New", monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    transform: rotate(-4deg);
+    border: 1px solid var(--white);
+}
+
+.alt-tag {
+    left: auto;
+    right: 8px;
+    background: var(--white);
+    color: var(--black);
+    transform: rotate(4deg);
+}
+
+.photo-panel { padding-top: 12px; }
+
+.photo-caption {
+    margin-top: 3px;
+    font-family: "Courier New", monospace;
+    font-size: 0.6rem;
+    color: var(--light-gray);
+    text-align: center;
+}
+
+.photo-panel .square-slot {
+    max-height: 60px;
+}
+
+.square-slot {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1px dashed var(--cyan);
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.slot-img { width: 100%; height: 100%; object-fit: cover; }
+
+.badges-88x31 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.badge-slot {
+    width: var(--badge-width);
+    height: var(--badge-height);
+    border: 1px solid var(--light-gray);
+    background: var(--black);
+    color: var(--white);
+    font-family: "Courier New", monospace;
+    font-size: 0.64rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    flex: 0 0 auto;
+}
+
+.badge-link:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+/* Levé menu */
+.site-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.site-menu a {
+    display: block;
+    padding: 2px 8px;
+    background: var(--black);
+    border: 1px solid var(--light-gray);
+    border-left: 4px solid var(--cyan);
+    color: var(--white);
+    font-family: "Courier New", monospace;
+    font-size: 0.68rem;
+    text-decoration: none;
+}
+
+.site-menu a:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+    text-decoration: none;
+}
+
+.link-me {
+    padding-top: 10px;
+    text-align: center;
+}
+
+.ig-button {
+    display: block;
+    margin-top: 2px;
+    padding: 3px 6px;
+    background: var(--black);
+    border: 1px solid var(--cyan);
+    color: var(--white);
+    text-decoration: none;
+}
+
+.ig-button:hover {
+    background: var(--dark-gray);
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+.ig-label {
+    display: block;
+    font-family: "Courier New", monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 2px;
+}
+
+.ig-handle {
+    display: block;
+    font-family: "Courier New", monospace;
+    font-size: 0.62rem;
+    color: var(--light-gray);
+    word-break: break-word;
+}
+
+/* Kontakty / seznamy */
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.68rem;
+}
+
+.contact-links li {
+    padding-left: 2px;
+    word-break: break-word;
+    line-height: 1.35;
+}
+
+.contact-label {
+    font-family: "Courier New", monospace;
+    color: var(--cyan);
+    margin-right: 4px;
+}
+
+.changelog {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.67rem;
+}
+
+.changelog li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px;
+    align-items: start;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed var(--light-gray);
+}
+
+.changelog li:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.log-date {
+    font-family: "Courier New", monospace;
+    color: var(--cyan);
+    font-size: 0.6rem;
+    white-space: nowrap;
+}
+
+.log-text {
+    color: var(--white);
+    line-height: 1.35;
+}
+
+/* Legendarní chat – dole, vyplní zbytek listy */
+.chat-box {
+    margin-top: var(--inner-gap);
+    padding: 7px;
+    flex: 1 1 auto;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    flex: 0 0 auto;
+}
+
+.chat-head h2 { margin-bottom: 0; }
+
+.chat-status {
+    font-family: "Courier New", monospace;
+    font-size: 0.64rem;
+    color: var(--light-gray);
+}
+
+.chat-log {
+    background: var(--black);
+    border: 1px solid var(--light-gray);
+    padding: 8px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    font-family: "Courier New", monospace;
+    font-size: 0.7rem;
+    line-height: 1.45;
+}
+
+.chat-msg { word-break: break-word; }
+.chat-msg + .chat-msg { margin-top: 5px; }
+.chat-name { color: var(--cyan); }
+.chat-time { color: var(--light-gray); margin-right: 6px; }
+.chat-empty { color: var(--light-gray); }
+
+.chat-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+    flex: 0 0 auto;
+}
+
+.chat-form input,
+.chat-form button {
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid var(--light-gray);
+    padding: 6px 8px;
+    font: inherit;
+    font-family: "Courier New", monospace;
+    font-size: 0.7rem;
+    min-width: 0;
+}
+
+.chat-form input::placeholder { color: var(--light-gray); }
+.chat-form input:focus { outline: 1px solid var(--cyan); border-color: var(--cyan); }
+
+#chat-name { flex: 0 0 110px; width: 110px; }
+#chat-message { flex: 1 1 160px; }
+
+.chat-form button {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.chat-form button:hover { background: var(--dark-gray); color: var(--white); }
+
+.chat-identity {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 110px;
+    padding: 0 8px;
+    border: 1px solid var(--cyan);
+    background: var(--black);
+    font-family: "Courier New", monospace;
+    font-size: 0.68rem;
+}
+
+.chat-identity[hidden] { display: none; }
+
+.identity-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--light-gray);
+}
+
+.identity-label strong { color: var(--cyan); }
+
+.identity-change {
+    background: transparent;
+    border: none;
+    color: var(--light-gray);
+    font-family: "Courier New", monospace;
+    font-size: 0.62rem;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+}
+
+.identity-change:hover { color: var(--white); }
+
+/* Docs / links */
+.webring-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: "Courier New", monospace;
+    font-size: 0.7rem;
+    padding: 2px 0;
+}
+
+.webring-name { color: var(--light-gray); }
+.recovery-note { margin-top: 6px; }
+
+/* Spodní část uvnitř hlavní listy (NE samostatná lišta) */
+.main-footer {
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px solid var(--light-gray);
+    text-align: center;
+    font-family: "Courier New", monospace;
+    font-size: 0.66rem;
+    color: var(--light-gray);
+    flex: 0 0 auto;
+}
+
+.footer-sep {
+    color: var(--cyan);
+    margin: 0 6px;
+}
+
+/* Responsivita */
+@media (max-width: 900px) {
+    .inner-grid {
+        grid-template-columns: 132px minmax(0, 1fr);
+    }
+    .info-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    body {
+        padding: 10px;
+    }
+    .inner-grid {
+        grid-template-columns: 1fr;
+    }
+    .info-row {
+        grid-template-columns: 1fr;
+    }
+    .changelog li {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+    .chat-box { min-height: 110px; }
+    .panel h1 {
+        font-size: 1.25rem;
+    }
+    .window-side { display: none; }
+}
+
+/* Na nižších obrazovkách celou stránku mírně zmenšit, aby zůstala na jedné stránce */
+@media (max-height: 790px) {
+    .page { height: calc((100vh - (var(--page-pad-y) * 2)) / 0.96); zoom: 0.96; }
+    .site-header { margin-bottom: 2px; }
+    .header-tagline { display: none; }
+    .top-nav { padding: 3px 8px; margin-bottom: 5px; }
+    .inner-grid, .col-left, .col-main { gap: 5px; }
+    .photo-panel .square-slot { max-height: 48px; }
+    .chat-box { min-height: 80px; margin-top: 5px; }
+}
+
+@media (max-height: 700px) {
+    .page { height: calc((100vh - (var(--page-pad-y) * 2)) / 0.88); zoom: 0.88; }
+}
+
+@media (max-height: 640px) {
+    .page { height: calc((100vh - (var(--page-pad-y) * 2)) / 0.80); zoom: 0.80; }
+    .panel { padding: 4px; }
+    .main-box { padding: 5px; }
+    .chat-box { min-height: 70px; }
+    .site-menu a { padding: 1px 6px; }
+    .intro-box p { font-size: 0.68rem; }
+    .main-footer { margin-top: 3px; padding-top: 3px; }
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mellotech - independent engineering team building avionics and flight hardware for the Cassiopeia experimental rocket program.">
+    <title>mellotech</title>
+    <link rel="icon" type="image/x-icon" href="ass/ico/mlt.ico">
+    <link rel="stylesheet" href="ass/css/style.css">
+
+    <!-- ======================================================
+         RYCHLÉ NASTAVENÍ VELIKOSTÍ (měň tady)
+         ====================================================== -->
+    <style>
+        :root {
+            /* Hlavní rozměry */
+            --page-width: 760px;      /* šířka hlavní listy */
+            --logo-width: 450px;      /* šířka loga */
+
+            /* Vnitřní rozměry listy */
+            --main-pad: 10px;         /* odsazení uvnitř listy */
+            --inner-left-width: 120px; /* levý sloupec uvnitř listy */
+            --inner-gap: 10px;        /* mezera mezi vnitřními sloupci */
+
+            /* Další velikosti */
+            --badge-width: 88px;
+            --badge-height: 31px;
+
+            /* Pozadí (záře za hlavní listou) – barvy se berou z --cyan / --white */
+            --glow-cyan: color-mix(in srgb, var(--cyan) 12%, transparent);   /* cyan zleva (jemné) */
+            --glow-cyan-size: 32%;                                           /* dosah cyan od levého kraje */
+            --glow-white: color-mix(in srgb, var(--white) 8%, transparent);  /* bílá zprava (jemné) */
+            --glow-white-size: 40%;                                          /* dosah bílé od pravého kraje */
+            --bg-tile-size: 520px;                                           /* velikost opakovaného pozadí */
+
+            /* UFO 1 (ufon.png) – vlastní velikost a pozice vůči hlavní listě */
+            --ufo-width: 350px;     /* šířka ufon.png */
+            --ufo-out: 250px;       /* přesah doleva mimo list */
+            --ufo-y: -22px;         /* pozice od horního okraje listy */
+            --ufo-rotate: -6deg;    /* natočení */
+
+            /* UFO 2 (ufon1.png) – zcela nezávislá velikost a pozice */
+            --ufo1-width: 180px;    /* šířka ufon1.png */
+            --ufo1-out: -677px;       /* přesah doleva mimo list („sedí na listě“) */
+            --ufo1-y: -250px;        /* pozice od horního okraje listy */
+            --ufo1-rotate: 5deg;    /* natočení */
+
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+
+        <header class="site-header">
+            <img
+                src="ass/img/mellotech-bila-velke.png"
+                alt="mellotech"
+                class="hero-logo"
+                width="780"
+                height="180"
+            >
+            <p class="header-tagline">czech rocket team</p>
+        </header>
+
+        <main class="main-box">
+            <img class="ufo-deco ufo-left" src="ass/img/ufon.png" alt="" aria-hidden="true">
+            <img class="ufo-deco ufo-sit" src="ass/img/ufon1.png" alt="" aria-hidden="true">
+
+            <div class="top-nav" aria-label="Independent engineering / rocketry / avionics">
+                independent engineering / rocketry / avionics
+            </div>
+
+            <div class="inner-grid">
+
+                <!-- Levý sloupec -->
+                <section class="col-left" aria-label="Photo, menu and social">
+                    <div class="panel photo-panel">
+                        <div class="tape tape-corner" aria-hidden="true"></div>
+                        <div class="square-slot">
+                            <img src="ass/img/cassiopeia-badge.png" alt="Cassiopeia badge" class="slot-img">
+                        </div>
+                        <p class="photo-caption">Cassiopeia / lab photo</p>
+                    </div>
+
+                    <div class="panel badges-panel">
+                        <h2 class="panel-title-small">menu</h2>
+                        <nav class="site-menu" aria-label="Site sections">
+                            <a href="missions.html">missions</a>
+                            <a href="obc.html">onboard computer</a>
+                            <a href="contact.html">contact</a>
+                            <a href="join.html">join us</a>
+                        </nav>
+                    </div>
+
+                    <div class="panel link-me">
+                        <span class="sticker-tag">SOCIAL</span>
+                        <p class="tiny-note">follow the project</p>
+                        <a class="ig-button" href="https://www.instagram.com/mellotech_rocket/" target="_blank" rel="noopener noreferrer">
+                            <span class="ig-label">Instagram</span>
+                            <span class="ig-handle">@mellotech_rocket</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Hlavní obsah -->
+                <section class="col-main" aria-label="Main content">
+                    <div class="panel intro-box">
+                        <p class="eyebrow">welcome / mellotech</p>
+                        <h1>mellotech</h1>
+                        <p>Mellotech is an independent engineering team focused on flight hardware, embedded firmware, and onboard computers for the experimental rocket program <strong>Cassiopeia</strong>.</p>
+                        <p>We design and test our own avionics from PCB to firmware, with a focus on modular systems and real flight experience.</p>
+                        <p class="status-line"><span class="status-dot" aria-hidden="true"></span>current mission: Cassiopeia II &nbsp;|&nbsp; OBC RevC.1</p>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="panel">
+                            <h2>Program Cassiopeia</h2>
+                            <ul class="contact-links mission-list">
+                                <li><span class="contact-label">C-I:</span> 122 cm paper rocket, STM32H7, launch 21 Nov 2026 (motor failure).</li>
+                                <li><span class="contact-label">C-II:</span> modularity, custom OBC RevC.1, independent recovery system.</li>
+                                <li><span class="contact-label">C-III:</span> future iteration (planning).</li>
+                            </ul>
+                        </div>
+
+                        <div class="panel">
+                            <h2>OBC RevC.1 / specs</h2>
+                            <ul class="contact-links specs-compact">
+                                <li><span class="contact-label">MCU:</span> STM32U575 (LQFP-100)</li>
+                                <li><span class="contact-label">Sensors:</span> BMI088, BME280, microSD, ext. flash</li>
+                                <li><span class="contact-label">I/O:</span> LoRa, GNSS, CAN, I²C, USB-C, SWD, PCA9685</li>
+                                <li><span class="contact-label">Power:</span> 2× battery OR-ing, separate 3.3V logic/servo rails</li>
+                            </ul>
+                        </div>
+
+                        <div class="panel updates-box">
+                            <span class="sticker-tag alt-tag">UPDATE..</span>
+                            <h2>Changelog</h2>
+                            <ul class="changelog">
+                                <li><span class="log-date">01.12.2026</span> <span class="log-text">RevC.1 released for manufacturing</span></li>
+                                <li><span class="log-date">21.11.2026</span> <span class="log-text">Cassiopeia I launch, motor failure</span></li>
+                                <li><span class="log-date">NEXT</span> <span class="log-text">prototype build, assembly, bring-up</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Legendarní chat: vyplní zbytek listy dolů -->
+            <section class="panel chat-box" aria-label="Chat">
+                <div class="chat-head">
+                    <h2>mellotech chat</h2>
+                    <span class="chat-status"><span class="status-dot" aria-hidden="true"></span>online</span>
+                </div>
+
+                <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Zprávy"></div>
+
+                <form class="chat-form" id="chat-form">
+                    <input type="text" id="chat-name" name="name" placeholder="your name" aria-label="Jméno" maxlength="24" autocomplete="nickname">
+                    <div class="chat-identity" id="chat-identity" hidden>
+                        <span class="identity-label">hi, <strong id="chat-identity-name"></strong></span>
+                        <button type="button" class="identity-change" id="chat-change-name" title="Změnit jméno">change</button>
+                    </div>
+                    <input type="text" id="chat-message" name="message" placeholder="write a message..." aria-label="Zpráva" maxlength="240" autocomplete="off">
+                    <button type="submit">send</button>
+                </form>
+            </section>
+
+            <div class="main-footer">
+                <p>Mellotech <span class="footer-sep">X</span> Ufon7</p>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="ass/js/chat.js"></script>
+</body>
+</html>
