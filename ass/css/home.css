@@ -714,7 +714,7 @@ ul {
     }
 }
 
-/* TELEFON – samostatné svislé rozložení, stránka se normálně posouvá */
+/* TELEFON – jednoduchá samostatná verze: velké logo, úvod, menu, chat, jeden UFO */
 @media (max-width: 680px) {
     html, body {
         height: auto;
@@ -732,88 +732,114 @@ ul {
         zoom: 1;
     }
     .site-header {
-        margin-bottom: 6px;
+        margin-bottom: 10px;
     }
     .hero-logo {
-        width: min(100%, 280px);
+        width: 100%;
+        max-width: 420px;
         transform: none;
     }
     .header-tagline {
         display: block;
-        margin-top: 4px;
+        margin-top: 6px;
     }
     .main-box {
         flex: 0 0 auto;
-        padding: 8px;
-        overflow: hidden; /* UFO ani široké prvky nedělají vodorovný scroll */
+        padding: 10px;
+        overflow: hidden; /* nic nedělá vodorovný scroll */
     }
-    .ufo-deco {
-        display: none; /* na mobilu dekorace nepřekrývají obsah */
+    /* Na mobilu zůstane jen úvod, menu a chat */
+    .top-nav,
+    .photo-panel,
+    .link-me,
+    .info-row,
+    .main-footer,
+    .ufo-left {
+        display: none !important;
     }
-    .top-nav {
-        padding: 5px 6px;
-        margin-bottom: 8px;
-        font-size: 0.7rem;
-    }
-    .window-side { display: none; }
-    .inner-grid, .col-left, .col-main, .info-row {
+    .inner-grid {
         flex: 0 0 auto;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 12px;
+    }
+    .col-main { order: 1; }
+    .col-left { order: 2; }
+    .col-left, .col-main {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
     }
     .panel {
-        padding: 8px;
+        padding: 12px;
     }
-    .panel h1 {
-        font-size: 1.35rem;
+    .intro-box .eyebrow {
+        font-size: 0.74rem;
     }
-    .panel h2 {
-        font-size: 0.9rem;
+    .intro-box h1 {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
     }
-    .intro-box p, .contact-links, .changelog {
-        font-size: 0.82rem;
+    .intro-box p {
+        font-size: 0.88rem;
+        line-height: 1.45;
     }
-    .changelog li {
-        grid-template-columns: auto 1fr;
-        gap: 6px;
+    .status-line {
+        font-size: 0.72rem;
     }
-    .photo-panel .square-slot {
-        max-height: 220px;
+    .badges-panel .panel-title-small {
+        font-size: 0.78rem !important;
+        margin-bottom: 10px;
+    }
+    .site-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
     }
     .site-menu a {
-        padding: 7px 10px;
+        padding: 12px 8px;
         font-size: 0.8rem;
-    }
-    .ig-button {
-        padding: 8px;
+        text-align: center;
+        border-left: 1px solid var(--light-gray);
+        border-top: 3px solid var(--cyan);
     }
     .chat-box {
+        order: 3;
         flex: 0 0 auto;
         min-height: 0;
-        margin-top: 8px;
-        padding: 8px;
+        margin-top: 12px;
+        padding: 10px;
+    }
+    .chat-head h2 {
+        font-size: 0.95rem;
     }
     .chat-log {
-        min-height: 150px;
-        max-height: 280px;
+        min-height: 140px;
+        max-height: 240px;
         font-size: 0.78rem;
     }
     .chat-form input, .chat-form button {
-        padding: 9px 10px;
+        padding: 10px;
         font-size: 0.85rem;
     }
     #chat-name, .chat-identity {
         flex: 1 1 100%;
-        min-height: 36px;
+        min-height: 40px;
     }
     #chat-message {
         flex: 1 1 180px;
     }
-    .main-footer {
-        margin-top: 10px;
-        padding-top: 8px;
-        font-size: 0.72rem;
+    /* Jeden UFO pod chatem */
+    .ufo-sit {
+        order: 4;
+        position: relative;
+        display: block;
+        left: auto;
+        top: auto;
+        width: min(50%, 150px);
+        margin: 16px auto 2px;
+        transform: rotate(var(--ufo1-rotate, 5deg));
     }
 }
 
