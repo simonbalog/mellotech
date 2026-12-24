@@ -3,6 +3,13 @@
 
     var NAME_KEY = "mellotech_chat_name";
     var MSG_KEY = "mellotech_chat_messages";
+    var CDN = "https://www.gstatic.com/firebasejs/11.6.0/";
+    var MAX_MESSAGES = 120;
+    var WELCOME = {
+        name: "mellotech",
+        text: "welcome to the chat. drop your name and a message.",
+        time: "system"
+    };
 
     var log = document.getElementById("chat-log");
     var form = document.getElementById("chat-form");
@@ -11,32 +18,37 @@
     var identity = document.getElementById("chat-identity");
     var identityName = document.getElementById("chat-identity-name");
     var changeBtn = document.getElementById("chat-change-name");
+    var statusEl = document.querySelector(".chat-status");
 
     if (!log || !form) return;
 
     var name = "";
-    var messages = [];
+    var localMessages = [];
+    var pending = [];
+    var mode = "local"; /* "local" | "connecting" | "firebase" */
+    var dbRef = null;
+    var sending = false;
 
     try {
         name = localStorage.getItem(NAME_KEY) || "";
-        messages = JSON.parse(localStorage.getItem(MSG_KEY) || "[]");
-        if (!Array.isArray(messages)) messages = [];
+        localMessages = JSON.parse(localStorage.getItem(MSG_KEY) || "[]");
+        if (!Array.isArray(localMessages)) localMessages = [];
     } catch (e) {
-        messages = [];
+        localMessages = [];
     }
 
-    if (messages.length === 0) {
-        messages = [{
-            name: "mellotech",
-            text: "welcome to the chat. drop your name and a message.",
-            time: "system"
-        }];
-    }
-
-    function save() {
+    function saveName() {
         try {
-            localStorage.setItem(MSG_KEY, JSON.stringify(messages.slice(-100)));
             if (name) localStorage.setItem(NAME_KEY, name);
+            else localStorage.removeItem(NAME_KEY);
+        } catch (e) {
+            /* storage might be unavailable */
+        }
+    }
+
+    function saveLocal() {
+        try {
+            localStorage.setItem(MSG_KEY, JSON.stringify(localMessages.slice(-100)));
         } catch (e) {
             /* storage might be unavailable */
         }
@@ -48,26 +60,52 @@
                String(d.getMinutes()).padStart(2, "0");
     }
 
-    function render() {
-        log.textContent = "";
-        messages.forEach(function (m) {
-            var p = document.createElement("p");
-            p.className = "chat-msg";
+    function fmtTime(ts) {
+        if (typeof ts === "number") {
+            var d = new Date(ts);
+            if (!isNaN(d.getTime())) {
+                return String(d.getHours()).padStart(2, "0") + ":" +
+                       String(d.getMinutes()).padStart(2, "0");
+            }
+        }
+        return "--:--";
+    }
 
-            var time = document.createElement("span");
-            time.className = "chat-time";
-            time.textContent = "[" + (m.time || "--:--") + "]";
+    function setStatus(label) {
+        if (!statusEl) return;
+        statusEl.textContent = "";
+        var dot = document.createElement("span");
+        dot.className = "status-dot";
+        dot.setAttribute("aria-hidden", "true");
+        statusEl.appendChild(dot);
+        statusEl.appendChild(document.createTextNode(label));
+    }
 
-            var who = document.createElement("span");
-            who.className = "chat-name";
-            who.textContent = m.name + ": ";
+    function appendMessage(m) {
+        var p = document.createElement("p");
+        p.className = "chat-msg";
 
-            p.appendChild(time);
-            p.appendChild(who);
-            p.appendChild(document.createTextNode(m.text));
-            log.appendChild(p);
-        });
+        var time = document.createElement("span");
+        time.className = "chat-time";
+        time.textContent = "[" + (m.time || "--:--") + "]";
+
+        var who = document.createElement("span");
+        who.className = "chat-name";
+        who.textContent = (m.name || "?") + ": ";
+
+        p.appendChild(time);
+        p.appendChild(who);
+        p.appendChild(document.createTextNode(m.text || ""));
+        log.appendChild(p);
+        while (log.children.length > MAX_MESSAGES) {
+            log.removeChild(log.firstChild);
+        }
         log.scrollTop = log.scrollHeight;
+    }
+
+    function showWelcome() {
+        log.textContent = "";
+        appendMessage(WELCOME);
     }
 
     function updateIdentity() {
@@ -86,10 +124,31 @@
 
     changeBtn.addEventListener("click", function () {
         name = "";
-        try { localStorage.removeItem(NAME_KEY); } catch (e) {}
+        saveName();
         updateIdentity();
         nameInput.focus();
     });
+
+    function pushRemote(msg) {
+        if (!dbRef) return;
+        var fb = window.firebase;
+        sending = true;
+        dbRef.push({
+            name: msg.name,
+            text: msg.text,
+            time: msg.time,
+            ts: fb.database.ServerValue.TIMESTAMP
+        }).then(function () {
+            sending = false;
+        }, function (err) {
+            sending = false;
+            console.error("chat send failed:", err);
+            setStatus("offline");
+            if (msgInput.value.trim() === "") {
+                msgInput.value = msg.text;
+            }
+        });
+    }
 
     form.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -102,21 +161,103 @@
                 return;
             }
             name = typedName;
-            save();
+            saveName();
             updateIdentity();
         }
-        if (!text) {
+        if (!text || sending) {
             msgInput.focus();
             return;
         }
 
-        messages.push({ name: name, text: text.slice(0, 240), time: timeNow() });
-        save();
-        render();
+        var msg = { name: name, text: text.slice(0, 240), time: timeNow() };
         msgInput.value = "";
+
+        if (mode === "firebase") {
+            appendMessage(msg);
+            pushRemote(msg);
+        } else if (mode === "connecting") {
+            pending.push(msg);
+            appendMessage(msg);
+        } else {
+            localMessages.push(msg);
+            saveLocal();
+            appendMessage(msg);
+        }
         msgInput.focus();
     });
 
+    function loadScript(src) {
+        return new Promise(function (resolve, reject) {
+            var s = document.createElement("script");
+            s.src = src;
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.appendChild(s);
+        });
+    }
+
+    function startLocal() {
+        mode = "local";
+        dbRef = null;
+        if (localMessages.length === 0) {
+            localMessages = [WELCOME];
+        }
+        pending.forEach(function (msg) {
+            localMessages.push(msg);
+        });
+        pending = [];
+        saveLocal();
+        log.textContent = "";
+        localMessages.forEach(appendMessage);
+        setStatus("local");
+    }
+
+    function startFirebase(cfg) {
+        mode = "connecting";
+        showWelcome();
+        setStatus("connecting...");
+
+        return Promise.all([
+            loadScript(CDN + "firebase-app-compat.js"),
+            loadScript(CDN + "firebase-auth-compat.js"),
+            loadScript(CDN + "firebase-database-compat.js")
+        ]).then(function () {
+            var fb = window.firebase;
+            if (!fb) throw new Error("Firebase SDK failed to load");
+            if (!fb.apps.length) fb.initializeApp(cfg);
+
+            return fb.auth().signInAnonymously().then(function () {
+                return fb.database().ref("messages").orderByChild("ts").limitToLast(100);
+            }).then(function (ref) {
+                mode = "firebase";
+                dbRef = ref;
+                ref.on("child_added", function (snap) {
+                    var m = snap.val() || {};
+                    appendMessage({
+                        name: String(m.name || "?").slice(0, 24),
+                        text: String(m.text || "").slice(0, 240),
+                        time: m.time || fmtTime(m.ts)
+                    });
+                }, function (err) {
+                    console.error("chat read failed:", err);
+                    setStatus("offline");
+                });
+                setStatus("online");
+                pending.forEach(pushRemote);
+                pending = [];
+            });
+        }).catch(function (err) {
+            console.error("firebase chat unavailable, falling back to local:", err);
+            startLocal();
+        });
+    }
+
     updateIdentity();
-    render();
+
+    var cfg = window.MELLOTECH_FIREBASE_CONFIG || {};
+    if (cfg.apiKey && cfg.databaseURL && cfg.projectId) {
+        startFirebase(cfg);
+    } else {
+        startLocal();
+    }
 })();
