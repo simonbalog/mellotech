@@ -836,24 +836,18 @@ ul {
     #chat-message {
         flex: 1 1 180px;
     }
-    /* Oba UFO pod chatem, vycentrované pod sebou */
-    .ufo-sit,
+    /* Na mobilu jen jeden UFO (ufon.png) pod chatem */
+    .ufo-sit {
+        display: none !important;
+    }
     .ufo-left {
+        order: 4;
         position: relative;
         display: block;
         left: auto;
         top: auto;
         width: min(50%, 150px);
-        clear: both;
-    }
-    .ufo-sit {
-        order: 4;
-        margin: 16px auto -40px;
-        transform: rotate(var(--ufo1-rotate, 5deg));
-    }
-    .ufo-left {
-        order: 5;
-        margin: 0 auto 4px;
+        margin: 16px auto 4px;
         transform: rotate(var(--ufo-rotate, -6deg));
     }
 }
