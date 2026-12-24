@@ -54,7 +54,7 @@ body {
     line-height: 1.35;
     color: var(--white);
     background-color: var(--black);
-    /* cyan z levého horního rohu k levé části listy + bílá z pravého horního rohu k pravé části listy */
+    /* cyan z levého horního rohu k levé části listy + bílá z pravého dolního rohu k pravé části listy */
     background-image:
         radial-gradient(
             ellipse var(--glow-cyan-size, 32%) 75% at 0% 0%,
@@ -62,7 +62,7 @@ body {
             color-mix(in srgb, var(--cyan) 0%, transparent) 100%
         ),
         radial-gradient(
-            ellipse var(--glow-white-size, 40%) 75% at 100% 0%,
+            ellipse var(--glow-white-size, 40%) 75% at 100% 100%,
             var(--glow-white, color-mix(in srgb, var(--white) 16%, transparent)) 0%,
             color-mix(in srgb, var(--white) 0%, transparent) 100%
         ),
@@ -138,6 +138,7 @@ ul {
     width: min(100%, var(--logo-width));
     height: auto;
     margin: 0 auto;
+    transform: translateY(var(--logo-y, 0px));
     filter:
         drop-shadow(0 0 1px var(--white))
         drop-shadow(0 0 8px var(--cyan));
