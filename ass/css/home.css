@@ -16,6 +16,7 @@
     --light-gray: #b8c2c7;
     --white: #f4f7f8;
     --cyan: #a8a051;
+    --cyan-panel-bg: color-mix(in srgb, var(--cyan) 25%, transparent); /* průhledný cyan pro vybrané panely */
 
     /* ROZLOŽENÍ (px) */
     --page-width: 980px;      /* šířka hlavní listy */
@@ -304,6 +305,13 @@ ul {
     border: 1px solid var(--cyan);
     padding: 6px;
     min-width: 0;
+}
+
+/* Vybrané panely s průhledným cyan pozadím */
+.chat-box,
+.specs-panel,
+.updates-box {
+    background: var(--cyan-panel-bg);
 }
 
 .panel h1 {
