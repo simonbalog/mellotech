@@ -232,12 +232,15 @@
             }).then(function (query) {
                 mode = "firebase";
                 dbRef = query;
-                query.on("child_added", function (snap) {
-                    var m = snap.val() || {};
-                    appendMessage({
-                        name: String(m.name || "?").slice(0, 24),
-                        text: String(m.text || "").slice(0, 240),
-                        time: m.time || fmtTime(m.ts)
+                query.on("value", function (snap) {
+                    showWelcome();
+                    snap.forEach(function (child) {
+                        var m = child.val() || {};
+                        appendMessage({
+                            name: String(m.name || "?").slice(0, 24),
+                            text: String(m.text || "").slice(0, 240),
+                            time: m.time || fmtTime(m.ts)
+                        });
                     });
                 }, function (err) {
                     console.error("chat read failed:", err);
