@@ -26,7 +26,8 @@
     var localMessages = [];
     var pending = [];
     var mode = "local"; /* "local" | "connecting" | "firebase" */
-    var dbRef = null;
+    var dbRef = null;    /* dotaz pro čtení (limitToLast) */
+    var writeRef = null; /* reference pro zápis (push) */
     var sending = false;
 
     try {
@@ -130,10 +131,10 @@
     });
 
     function pushRemote(msg) {
-        if (!dbRef) return;
+        if (!writeRef) return;
         var fb = window.firebase;
         sending = true;
-        dbRef.push({
+        writeRef.push({
             name: msg.name,
             text: msg.text,
             time: msg.time,
@@ -173,11 +174,9 @@
         msgInput.value = "";
 
         if (mode === "firebase") {
-            appendMessage(msg);
             pushRemote(msg);
         } else if (mode === "connecting") {
             pending.push(msg);
-            appendMessage(msg);
         } else {
             localMessages.push(msg);
             saveLocal();
@@ -199,6 +198,7 @@
     function startLocal() {
         mode = "local";
         dbRef = null;
+        writeRef = null;
         if (localMessages.length === 0) {
             localMessages = [WELCOME];
         }
@@ -227,11 +227,12 @@
             if (!fb.apps.length) fb.initializeApp(cfg);
 
             return fb.auth().signInAnonymously().then(function () {
-                return fb.database().ref("messages").orderByChild("ts").limitToLast(100);
-            }).then(function (ref) {
+                writeRef = fb.database().ref("messages");
+                return writeRef.orderByChild("ts").limitToLast(100);
+            }).then(function (query) {
                 mode = "firebase";
-                dbRef = ref;
-                ref.on("child_added", function (snap) {
+                dbRef = query;
+                query.on("child_added", function (snap) {
                     var m = snap.val() || {};
                     appendMessage({
                         name: String(m.name || "?").slice(0, 24),
