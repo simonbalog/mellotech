@@ -714,29 +714,111 @@ ul {
     }
 }
 
+/* TELEFON – samostatné svislé rozložení, stránka se normálně posouvá */
 @media (max-width: 680px) {
+    html, body {
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
     body {
-        padding: 10px;
+        padding: 8px;
     }
-    .inner-grid {
-        grid-template-columns: 1fr;
+    .page {
+        height: auto;
+        min-height: calc(100vh - 16px);
+        overflow: visible;
+        zoom: 1;
     }
-    .info-row {
-        grid-template-columns: 1fr;
+    .site-header {
+        margin-bottom: 6px;
     }
-    .changelog li {
-        grid-template-columns: 1fr;
-        gap: 2px;
+    .hero-logo {
+        width: min(100%, 280px);
+        transform: none;
     }
-    .chat-box { min-height: 110px; }
-    .panel h1 {
-        font-size: 1.25rem;
+    .header-tagline {
+        display: block;
+        margin-top: 4px;
+    }
+    .main-box {
+        flex: 0 0 auto;
+        padding: 8px;
+        overflow: hidden; /* UFO ani široké prvky nedělají vodorovný scroll */
+    }
+    .ufo-deco {
+        display: none; /* na mobilu dekorace nepřekrývají obsah */
+    }
+    .top-nav {
+        padding: 5px 6px;
+        margin-bottom: 8px;
+        font-size: 0.7rem;
     }
     .window-side { display: none; }
+    .inner-grid, .col-left, .col-main, .info-row {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .panel {
+        padding: 8px;
+    }
+    .panel h1 {
+        font-size: 1.35rem;
+    }
+    .panel h2 {
+        font-size: 0.9rem;
+    }
+    .intro-box p, .contact-links, .changelog {
+        font-size: 0.82rem;
+    }
+    .changelog li {
+        grid-template-columns: auto 1fr;
+        gap: 6px;
+    }
+    .photo-panel .square-slot {
+        max-height: 220px;
+    }
+    .site-menu a {
+        padding: 7px 10px;
+        font-size: 0.8rem;
+    }
+    .ig-button {
+        padding: 8px;
+    }
+    .chat-box {
+        flex: 0 0 auto;
+        min-height: 0;
+        margin-top: 8px;
+        padding: 8px;
+    }
+    .chat-log {
+        min-height: 150px;
+        max-height: 280px;
+        font-size: 0.78rem;
+    }
+    .chat-form input, .chat-form button {
+        padding: 9px 10px;
+        font-size: 0.85rem;
+    }
+    #chat-name, .chat-identity {
+        flex: 1 1 100%;
+        min-height: 36px;
+    }
+    #chat-message {
+        flex: 1 1 180px;
+    }
+    .main-footer {
+        margin-top: 10px;
+        padding-top: 8px;
+        font-size: 0.72rem;
+    }
 }
 
-/* Na nižších obrazovkách celou stránku mírně zmenšit, aby zůstala na jedné stránce */
-@media (max-height: 790px) {
+/* Na nižších obrazovkách (ne na telefonu) celou stránku mírně zmenšit, aby zůstala na jedné stránce */
+@media (max-height: 790px) and (min-width: 681px) {
     .page { height: calc((100vh - (var(--page-pad-y) * 2)) / 0.96); zoom: 0.96; }
     .site-header { margin-bottom: 2px; }
     .header-tagline { display: none; }
@@ -746,11 +828,11 @@ ul {
     .chat-box { min-height: 80px; margin-top: 5px; }
 }
 
-@media (max-height: 700px) {
+@media (max-height: 700px) and (min-width: 681px) {
     .page { height: calc((100vh - (var(--page-pad-y) * 2)) / 0.88); zoom: 0.88; }
 }
 
-@media (max-height: 640px) {
+@media (max-height: 640px) and (min-width: 681px) {
     .page { height: calc((100vh - (var(--page-pad-y) * 2)) / 0.80); zoom: 0.80; }
     .panel { padding: 4px; }
     .main-box { padding: 5px; }
