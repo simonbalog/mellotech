@@ -313,6 +313,11 @@ ul {
     margin-bottom: 6px;
 }
 
+.intro-box h1 {
+    font-size: 2.1rem;
+    margin-bottom: 4px;
+}
+
 .panel h2 {
     font-size: 0.84rem;
     color: var(--cyan);
@@ -408,6 +413,8 @@ ul {
 }
 
 .slot-img { width: 100%; height: 100%; object-fit: cover; }
+
+.slot-img-contain { object-fit: contain; }
 
 .badges-88x31 {
     display: flex;
@@ -753,8 +760,7 @@ ul {
     .photo-panel,
     .link-me,
     .info-row,
-    .main-footer,
-    .ufo-left {
+    .main-footer {
         display: none !important;
     }
     .inner-grid {
@@ -778,7 +784,7 @@ ul {
         font-size: 0.74rem;
     }
     .intro-box h1 {
-        font-size: 1.8rem;
+        font-size: 2.2rem;
         margin-bottom: 8px;
     }
     .intro-box p {
@@ -830,16 +836,25 @@ ul {
     #chat-message {
         flex: 1 1 180px;
     }
-    /* Jeden UFO pod chatem */
-    .ufo-sit {
-        order: 4;
+    /* Oba UFO pod chatem, vycentrované pod sebou */
+    .ufo-sit,
+    .ufo-left {
         position: relative;
         display: block;
         left: auto;
         top: auto;
         width: min(50%, 150px);
-        margin: 16px auto 2px;
+        clear: both;
+    }
+    .ufo-sit {
+        order: 4;
+        margin: 16px auto -40px;
         transform: rotate(var(--ufo1-rotate, 5deg));
+    }
+    .ufo-left {
+        order: 5;
+        margin: 0 auto 4px;
+        transform: rotate(var(--ufo-rotate, -6deg));
     }
 }
 
