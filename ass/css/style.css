@@ -54,18 +54,22 @@ body {
     line-height: 1.35;
     color: var(--white);
     background-color: var(--black);
-    /* cyan zleva (vytrácí se k levému okraji hlavní listy) + bílá zprava (slabě, až k pravému okraji hlavní listy) */
+    /* cyan z levého horního rohu k levé části listy + bílá z pravého horního rohu k pravé části listy */
     background-image:
-        linear-gradient(90deg,
-            var(--glow-cyan, color-mix(in srgb, var(--cyan) 12%, transparent)) 0%,
-            color-mix(in srgb, var(--cyan) 0%, transparent) calc(50% - (var(--page-width) / 2)),
-            color-mix(in srgb, var(--white) 0%, transparent) calc(50% + (var(--page-width) / 2)),
-            var(--glow-white, color-mix(in srgb, var(--white) 8%, transparent)) 100%
+        radial-gradient(
+            ellipse var(--glow-cyan-size, 32%) 75% at 0% 0%,
+            var(--glow-cyan, color-mix(in srgb, var(--cyan) 26%, transparent)) 0%,
+            color-mix(in srgb, var(--cyan) 0%, transparent) 100%
+        ),
+        radial-gradient(
+            ellipse var(--glow-white-size, 40%) 75% at 100% 0%,
+            var(--glow-white, color-mix(in srgb, var(--white) 16%, transparent)) 0%,
+            color-mix(in srgb, var(--white) 0%, transparent) 100%
         ),
         url("../img/background.jpg");
-    background-size: cover, var(--bg-tile-size, 520px);
-    background-repeat: no-repeat, repeat;
-    background-position: center, top left;
+    background-size: cover, cover, var(--bg-tile-size, 520px);
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-position: center, center, top left;
     padding: var(--page-pad-y) var(--page-pad-x);
 }
 
