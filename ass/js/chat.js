@@ -22,9 +22,7 @@
     var statusEl = document.querySelector(".chat-status");
 
     /* Zvuky */
-    var clickSound = new Audio("ass/snd/click.mp3");
-    clickSound.preload = "auto";
-    clickSound.volume = 0.55;
+    var CLICK_SRC = "ass/snd/click.mp3";
     var bgSound = new Audio("ass/snd/background.mp3");
     bgSound.preload = "auto";
     bgSound.loop = true;
@@ -38,11 +36,17 @@
         var t = Date.now();
         if (t - lastClickAt < 60) return; /* neklikej dvakrát za sebou */
         lastClickAt = t;
+        /* Každé cvaknutí hraje z čerstvého prvku, aby se nikdy nezasekl */
         try {
-            clickSound.currentTime = 0;
-            var p = clickSound.play();
+            var a = new Audio(CLICK_SRC);
+            a.volume = 0.55;
+            var p = a.play();
             if (p && p.catch) p.catch(function () {});
         } catch (e) { /* autoplay/format blocked */ }
+        if (bgSound.paused) {
+            bgStarted = false;
+            startBgSound();
+        }
     }
 
     function startBgSound() {
@@ -53,11 +57,6 @@
             if (p && p.catch) p.catch(function () { bgStarted = false; });
         } catch (e) { bgStarted = false; }
     }
-
-    /* Kdyby prohlížeč při cvaknutí background pozastavil, hned ho zase spustíme */
-    clickSound.addEventListener("play", function () {
-        if (soundOn && bgSound.paused) startBgSound();
-    });
 
     /* Background se snaží hrát hned při načtení; prohlížeč ho může povolit až po prvním kliknutí */
     startBgSound();
@@ -189,6 +188,8 @@
         }
         if (cmd === "/sound") {
             soundOn = true;
+            bgStarted = false;
+            lastClickAt = 0;
             startBgSound();
             appendMessage({ name: "system", text: "sound on", time: timeNow() });
             return true;
