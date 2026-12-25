@@ -24,7 +24,7 @@
     /* Zvuky */
     var clickSound = new Audio("ass/snd/click.mp3");
     clickSound.preload = "auto";
-    clickSound.volume = 0.35;
+    clickSound.volume = 0.55;
     var bgSound = new Audio("ass/snd/background.mp3");
     bgSound.preload = "auto";
     bgSound.loop = true;
