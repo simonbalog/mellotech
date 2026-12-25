@@ -322,7 +322,8 @@ ul {
 }
 
 .intro-box h1 {
-    font-size: 2.1rem;
+    font-size: 1.05rem;
+    font-weight: 800;
     margin-bottom: 4px;
 }
 
@@ -521,14 +522,15 @@ ul {
 .contact-links {
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    font-size: 0.68rem;
+    gap: 4px;
+    font-size: 0.66rem;
 }
 
 .contact-links li {
     padding-left: 2px;
-    word-break: break-word;
-    line-height: 1.35;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-height: 1.4;
 }
 
 .contact-label {
@@ -540,16 +542,16 @@ ul {
 .changelog {
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    font-size: 0.67rem;
+    gap: 2px;
+    font-size: 0.62rem;
 }
 
 .changelog li {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 6px;
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 8px;
     align-items: start;
-    padding-bottom: 4px;
+    padding-bottom: 3px;
     border-bottom: 1px dashed var(--light-gray);
 }
 
@@ -561,13 +563,15 @@ ul {
 .log-date {
     font-family: "Courier New", monospace;
     color: var(--cyan);
-    font-size: 0.6rem;
+    font-size: 0.56rem;
+    line-height: 1.35;
     white-space: nowrap;
 }
 
 .log-text {
     color: var(--white);
     line-height: 1.35;
+    overflow-wrap: break-word;
 }
 
 /* Legendarní chat – dole, vyplní zbytek listy */
@@ -792,8 +796,9 @@ ul {
         font-size: 0.74rem;
     }
     .intro-box h1 {
-        font-size: 2.2rem;
-        margin-bottom: 8px;
+        font-size: 1.1rem;
+        font-weight: 800;
+        margin-bottom: 6px;
     }
     .intro-box p {
         font-size: 0.88rem;
