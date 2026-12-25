@@ -13,10 +13,11 @@
     /* BARVY (jen 5 barev) */
     --black: #0b0d0f;
     --dark-gray: #22262a;
-    --light-gray: #b8c2c7;
+    --light-gray: #5d6063;
     --white: #f4f7f8;
-    --cyan: #a8a051;
+    --cyan: #e4d871;
     --cyan-panel-bg: color-mix(in srgb, var(--cyan) 25%, transparent); /* průhledný cyan pro vybrané panely */
+    --panel-bg: #56595c; /* světlá šedá pro ostatní panely - dolaď si ji */
 
     /* ROZLOŽENÍ (px) */
     --page-width: 980px;      /* šířka hlavní listy */
@@ -114,7 +115,7 @@ ul {
     margin-top: 6px;
     font-family: "Courier New", monospace;
     font-size: 0.64rem;
-    color: var(--light-gray);
+    color: var(--white);
     line-height: 1.35;
 }
 
@@ -301,7 +302,7 @@ ul {
 
 .panel {
     position: relative;
-    background: var(--dark-gray);
+    background: var(--panel-bg);
     border: 1px solid var(--cyan);
     padding: 6px;
     min-width: 0;
@@ -401,7 +402,7 @@ ul {
     margin-top: 3px;
     font-family: "Courier New", monospace;
     font-size: 0.6rem;
-    color: var(--light-gray);
+    color: var(--white);
     text-align: center;
 }
 
