@@ -54,6 +54,11 @@
         } catch (e) { bgStarted = false; }
     }
 
+    /* Kdyby prohlížeč při cvaknutí background pozastavil, hned ho zase spustíme */
+    clickSound.addEventListener("play", function () {
+        if (soundOn && bgSound.paused) startBgSound();
+    });
+
     /* Background se snaží hrát hned při načtení; prohlížeč ho může povolit až po prvním kliknutí */
     startBgSound();
     ["pointerdown", "keydown", "touchstart", "click"].forEach(function (ev) {
