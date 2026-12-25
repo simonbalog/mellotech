@@ -31,9 +31,13 @@
     bgSound.volume = 0.2;
     var bgStarted = false;
     var soundOn = true;
+    var lastClickAt = 0;
 
     function playClick() {
         if (!soundOn) return;
+        var t = Date.now();
+        if (t - lastClickAt < 60) return; /* neklikej dvakrát za sebou */
+        lastClickAt = t;
         try {
             clickSound.currentTime = 0;
             var p = clickSound.play();
@@ -50,15 +54,14 @@
         } catch (e) { bgStarted = false; }
     }
 
-    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
-        document.addEventListener(ev, function () { startBgSound(); }, { once: true, passive: true });
+    /* Background se snaží hrát hned při načtení; prohlížeč ho může povolit až po prvním kliknutí */
+    startBgSound();
+    ["pointerdown", "keydown", "touchstart", "click"].forEach(function (ev) {
+        document.addEventListener(ev, startBgSound, { passive: true });
     });
 
-    document.addEventListener("click", function (e) {
-        var t = e.target && e.target.closest ? e.target.closest("a, button") : null;
-        if (!t || t.closest("#chat-form")) return;
-        playClick();
-    });
+    /* Cvaknutí při jakémkoliv kliknutí na stránku */
+    document.addEventListener("click", playClick, { passive: true });
 
     if (!log || !form) return;
 
