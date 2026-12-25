@@ -54,6 +54,12 @@
         document.addEventListener(ev, function () { startBgSound(); }, { once: true, passive: true });
     });
 
+    document.addEventListener("click", function (e) {
+        var t = e.target && e.target.closest ? e.target.closest("a, button") : null;
+        if (!t || t.closest("#chat-form")) return;
+        playClick();
+    });
+
     if (!log || !form) return;
 
     var name = "";
