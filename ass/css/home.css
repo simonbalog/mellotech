@@ -540,14 +540,14 @@ ul {
     margin-right: 4px;
 }
 
-.changelog {
+.timeline {
     display: flex;
     flex-direction: column;
     gap: 2px;
     font-size: 0.62rem;
 }
 
-.changelog li {
+.timeline li {
     display: grid;
     grid-template-columns: 86px minmax(0, 1fr);
     gap: 8px;
@@ -556,7 +556,7 @@ ul {
     border-bottom: 1px dashed var(--light-gray);
 }
 
-.changelog li:last-child {
+.timeline li:last-child {
     padding-bottom: 0;
     border-bottom: none;
 }
