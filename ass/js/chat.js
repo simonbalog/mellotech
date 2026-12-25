@@ -3,6 +3,7 @@
 
     var NAME_KEY = "mellotech_chat_name";
     var MSG_KEY = "mellotech_chat_messages";
+    var CLEAR_KEY = "mellotech_chat_cleared_at";
     var CDN = "https://www.gstatic.com/firebasejs/11.6.0/";
     var MAX_MESSAGES = 120;
     var WELCOME = {
@@ -20,6 +21,39 @@
     var changeBtn = document.getElementById("chat-change-name");
     var statusEl = document.querySelector(".chat-status");
 
+    /* Zvuky */
+    var clickSound = new Audio("ass/snd/click.mp3");
+    clickSound.preload = "auto";
+    clickSound.volume = 0.35;
+    var bgSound = new Audio("ass/snd/background.mp3");
+    bgSound.preload = "auto";
+    bgSound.loop = true;
+    bgSound.volume = 0.2;
+    var bgStarted = false;
+    var soundOn = true;
+
+    function playClick() {
+        if (!soundOn) return;
+        try {
+            clickSound.currentTime = 0;
+            var p = clickSound.play();
+            if (p && p.catch) p.catch(function () {});
+        } catch (e) { /* autoplay/format blocked */ }
+    }
+
+    function startBgSound() {
+        if (!soundOn || bgStarted) return;
+        bgStarted = true;
+        try {
+            var p = bgSound.play();
+            if (p && p.catch) p.catch(function () { bgStarted = false; });
+        } catch (e) { bgStarted = false; }
+    }
+
+    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+        document.addEventListener(ev, function () { startBgSound(); }, { once: true, passive: true });
+    });
+
     if (!log || !form) return;
 
     var name = "";
@@ -29,13 +63,21 @@
     var dbRef = null;    /* dotaz pro čtení (limitToLast) */
     var writeRef = null; /* reference pro zápis (push) */
     var sending = false;
+    var clearedAt = 0;
+    var serverOffset = 0;
+
+    function nowMs() {
+        return Date.now() + (mode === "firebase" ? serverOffset : 0);
+    }
 
     try {
         name = localStorage.getItem(NAME_KEY) || "";
         localMessages = JSON.parse(localStorage.getItem(MSG_KEY) || "[]");
         if (!Array.isArray(localMessages)) localMessages = [];
+        clearedAt = parseInt(localStorage.getItem(CLEAR_KEY) || "0", 10) || 0;
     } catch (e) {
         localMessages = [];
+        clearedAt = 0;
     }
 
     function saveName() {
@@ -109,21 +151,57 @@
         appendMessage(WELCOME);
     }
 
+    function clearConversation() {
+        clearedAt = nowMs();
+        pending = [];
+        try { localStorage.setItem(CLEAR_KEY, String(clearedAt)); } catch (e) {}
+        localMessages = [];
+        saveLocal();
+        showWelcome();
+        appendMessage({ name: "system", text: "chat cleared. (/clear clear chat, /help commands)", time: timeNow() });
+    }
+
+    function runCommand(raw) {
+        var cmd = raw.trim().toLowerCase();
+        if (cmd === "/clear" || cmd === "clear" || cmd === "/cls") {
+            clearConversation();
+            return true;
+        }
+        if (cmd === "/mute") {
+            soundOn = false;
+            bgSound.pause();
+            appendMessage({ name: "system", text: "sound off", time: timeNow() });
+            return true;
+        }
+        if (cmd === "/sound") {
+            soundOn = true;
+            startBgSound();
+            appendMessage({ name: "system", text: "sound on", time: timeNow() });
+            return true;
+        }
+        if (cmd === "/help") {
+            appendMessage({ name: "system", text: "commands: /clear, /mute, /sound, /help", time: timeNow() });
+            return true;
+        }
+        return false;
+    }
+
     function updateIdentity() {
         if (name) {
             nameInput.hidden = true;
             identity.hidden = false;
             identityName.textContent = name;
-            msgInput.placeholder = "write a new message, " + name + "...";
+            msgInput.placeholder = "write a message, " + name + "... (/help)";
             msgInput.focus();
         } else {
             nameInput.hidden = false;
             identity.hidden = true;
-            msgInput.placeholder = "write a message...";
+            msgInput.placeholder = "write a message... (/help)";
         }
     }
 
     changeBtn.addEventListener("click", function () {
+        playClick();
         name = "";
         saveName();
         updateIdentity();
@@ -170,8 +248,16 @@
             return;
         }
 
-        var msg = { name: name, text: text.slice(0, 240), time: timeNow() };
+        if (runCommand(text)) {
+            playClick();
+            msgInput.value = "";
+            msgInput.focus();
+            return;
+        }
+
+        var msg = { name: name, text: text.slice(0, 240), time: timeNow(), ts: nowMs() };
         msgInput.value = "";
+        playClick();
 
         if (mode === "firebase") {
             pushRemote(msg);
@@ -199,6 +285,9 @@
         mode = "local";
         dbRef = null;
         writeRef = null;
+        localMessages = localMessages.filter(function (m) {
+            return (m.ts || 0) > clearedAt;
+        });
         if (localMessages.length === 0) {
             localMessages = [WELCOME];
         }
@@ -227,6 +316,9 @@
             if (!fb.apps.length) fb.initializeApp(cfg);
 
             return fb.auth().signInAnonymously().then(function () {
+                fb.database().ref(".info/serverTimeOffset").on("value", function (s) {
+                    serverOffset = Number(s.val()) || 0;
+                });
                 writeRef = fb.database().ref("messages");
                 return writeRef.orderByChild("ts").limitToLast(100);
             }).then(function (query) {
@@ -236,6 +328,7 @@
                     showWelcome();
                     snap.forEach(function (child) {
                         var m = child.val() || {};
+                        if (clearedAt && !(typeof m.ts === "number" && m.ts > clearedAt)) return;
                         appendMessage({
                             name: String(m.name || "?").slice(0, 24),
                             text: String(m.text || "").slice(0, 240),
