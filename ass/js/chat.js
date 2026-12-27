@@ -78,6 +78,7 @@
     var sending = false;
     var clearedAt = 0;
     var serverOffset = 0;
+    var notices = [];    /* systémové hlášky – překreslení z Firebase je nesmí smazat */
 
     function nowMs() {
         return Date.now() + (mode === "firebase" ? serverOffset : 0);
@@ -87,6 +88,7 @@
         name = localStorage.getItem(NAME_KEY) || "";
         localMessages = JSON.parse(localStorage.getItem(MSG_KEY) || "[]");
         if (!Array.isArray(localMessages)) localMessages = [];
+        localMessages = localMessages.filter(function (m) { return m && typeof m === "object"; });
         clearedAt = parseInt(localStorage.getItem(CLEAR_KEY) || "0", 10) || 0;
     } catch (e) {
         localMessages = [];
@@ -159,6 +161,13 @@
         log.scrollTop = log.scrollHeight;
     }
 
+    function notice(text) {
+        var m = { name: "system", text: text, time: timeNow() };
+        notices.push(m);
+        if (notices.length > 5) notices.shift();
+        appendMessage(m);
+    }
+
     function showWelcome() {
         log.textContent = "";
         appendMessage(WELCOME);
@@ -167,11 +176,12 @@
     function clearConversation() {
         clearedAt = nowMs();
         pending = [];
+        notices = [];
         try { localStorage.setItem(CLEAR_KEY, String(clearedAt)); } catch (e) {}
         localMessages = [];
         saveLocal();
         showWelcome();
-        appendMessage({ name: "system", text: "chat cleared. (/clear clear chat, /help commands)", time: timeNow() });
+        notice("chat cleared. (/clear clear chat, /help commands)");
     }
 
     function runCommand(raw) {
@@ -183,7 +193,7 @@
         if (cmd === "/mute") {
             soundOn = false;
             bgSound.pause();
-            appendMessage({ name: "system", text: "sound off", time: timeNow() });
+            notice("sound off");
             return true;
         }
         if (cmd === "/sound") {
@@ -191,11 +201,11 @@
             bgStarted = false;
             lastClickAt = 0;
             startBgSound();
-            appendMessage({ name: "system", text: "sound on", time: timeNow() });
+            notice("sound on");
             return true;
         }
         if (cmd === "/help") {
-            appendMessage({ name: "system", text: "commands: /clear, /mute, /sound, /help", time: timeNow() });
+            notice("commands: /clear, /mute, /sound, /help");
             return true;
         }
         return false;
@@ -207,7 +217,6 @@
             identity.hidden = false;
             identityName.textContent = name;
             msgInput.placeholder = "write a message, " + name + "... (/help)";
-            msgInput.focus();
         } else {
             nameInput.hidden = false;
             identity.hidden = true;
@@ -238,6 +247,7 @@
             sending = false;
             console.error("chat send failed:", err);
             setStatus("offline");
+            notice("message was not sent, please try again.");
             if (msgInput.value.trim() === "") {
                 msgInput.value = msg.text;
             }
@@ -347,12 +357,15 @@
                         appendMessage({
                             name: String(m.name || "?").slice(0, 24),
                             text: String(m.text || "").slice(0, 240),
-                            time: m.time || fmtTime(m.ts)
+                            /* čas serveru v zóně čtenáře; m.time posílá cizí prohlížeč */
+                            time: typeof m.ts === "number" ? fmtTime(m.ts) : String(m.time || "--:--").slice(0, 5)
                         });
                     });
+                    notices.forEach(appendMessage);
                 }, function (err) {
                     console.error("chat read failed:", err);
                     setStatus("offline");
+                    notice("chat is offline.");
                 });
                 setStatus("online");
                 pending.forEach(pushRemote);

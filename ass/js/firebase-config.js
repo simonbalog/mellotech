@@ -1,6 +1,7 @@
 /* ==========================================================
    FIREBASE konfigurace pro sdílený chat
-   Vyplň údaje z Firebase Console (viz FIREBASE-NAVOD.md).
+   Vyplň údaje z Firebase Console. Klíč je veřejný záměrně – přístup
+   k datům musí hlídat pravidla Realtime Database (Rules) v konzoli.
    Dokud je apiKey / databaseURL / projectId prázdné, chat běží
    jen lokálně v prohlížeči (každý návštěvník vidí jen své zprávy).
    ========================================================== */
