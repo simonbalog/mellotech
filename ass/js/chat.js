@@ -21,51 +21,9 @@
     var changeBtn = document.getElementById("chat-change-name");
     var statusEl = document.querySelector(".chat-status");
 
-    /* Zvuky */
-    var CLICK_SRC = "ass/snd/click.mp3";
-    var bgSound = new Audio("ass/snd/background.mp3");
-    bgSound.preload = "auto";
-    bgSound.loop = true;
-    bgSound.volume = 0.2;
-    var bgStarted = false;
-    var soundOn = true;
-    var lastClickAt = 0;
-
-    function playClick() {
-        if (!soundOn) return;
-        var t = Date.now();
-        if (t - lastClickAt < 60) return; /* neklikej dvakrát za sebou */
-        lastClickAt = t;
-        /* Každé cvaknutí hraje z čerstvého prvku, aby se nikdy nezasekl */
-        try {
-            var a = new Audio(CLICK_SRC);
-            a.volume = 0.55;
-            var p = a.play();
-            if (p && p.catch) p.catch(function () {});
-        } catch (e) { /* autoplay/format blocked */ }
-        if (bgSound.paused) {
-            bgStarted = false;
-            startBgSound();
-        }
-    }
-
-    function startBgSound() {
-        if (!soundOn || bgStarted) return;
-        bgStarted = true;
-        try {
-            var p = bgSound.play();
-            if (p && p.catch) p.catch(function () { bgStarted = false; });
-        } catch (e) { bgStarted = false; }
-    }
-
-    /* Background se snaží hrát hned při načtení; prohlížeč ho může povolit až po prvním kliknutí */
-    startBgSound();
-    ["pointerdown", "keydown", "touchstart", "click"].forEach(function (ev) {
-        document.addEventListener(ev, startBgSound, { passive: true });
-    });
-
-    /* Cvaknutí při jakémkoliv kliknutí na stránku */
-    document.addEventListener("click", playClick, { passive: true });
+    /* Zvuky jsou v sound.js */
+    var sound = window.mellotechSound || { playClick: function () {}, set: function () {} };
+    var playClick = sound.playClick;
 
     if (!log || !form) return;
 
@@ -191,16 +149,12 @@
             return true;
         }
         if (cmd === "/mute") {
-            soundOn = false;
-            bgSound.pause();
+            sound.set(false);
             notice("sound off");
             return true;
         }
         if (cmd === "/sound") {
-            soundOn = true;
-            bgStarted = false;
-            lastClickAt = 0;
-            startBgSound();
+            sound.set(true);
             notice("sound on");
             return true;
         }
