@@ -724,6 +724,53 @@ ul {
     margin: 0 6px;
 }
 
+/* PODSTRÁNKY (missions, obc, contact, join): na rozdíl od úvodní stránky se
+   normálně posouvají a mají čitelnější písmo */
+html.subpage,
+.subpage body {
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.subpage {
+    --page-width: 760px;
+    --bg-tile-size: 520px;
+}
+
+.subpage .page { height: auto; }
+
+.subpage .main-box {
+    margin-top: 10px;
+    flex: 0 0 auto;
+    gap: var(--inner-gap);
+}
+
+.subpage .site-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.subpage .site-menu a {
+    flex: 1 1 auto;
+    padding: 6px 8px;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.site-menu a[aria-current] {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+.subpage .panel { padding: 12px; }
+.subpage .panel p { font-size: 0.95rem; line-height: 1.5; }
+.subpage .panel h2 { font-size: 1rem; }
+.subpage .contact-links { font-size: 0.9rem; }
+.subpage .panel a:not(.site-menu a) { text-decoration: underline; }
+
 /* Responsivita */
 @media (max-width: 900px) {
     .inner-grid {
