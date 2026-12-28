@@ -10,25 +10,31 @@
    NASTAVENÍ – měň hlavně tady
    ========================================================== */
 :root {
-    /* BARVY – všechny jsou z ufona */
-    --skin: #c3c3c3;      /* kůže: hlavní deska */
-    --outline: #595959;   /* obrys kůže: rámečky, vedlejší text */
-    --ink: #0b0b0b;       /* oči: text a obrysy */
-    --rocket: #e8ecf8;    /* trup rakety: panely */
-    --fin: #d4ce76;       /* ploutve: nadpisy a tlačítka */
-    --ember: #ff7f27;     /* cigareta: zvýraznění */
+    /* BARVY (jen 5 barev) */
+    --black: #0b0d0f;
+    --dark-gray: #22262a;
+    --light-gray: #5d6063;
+    --white: #f4f7f8;
+    --cyan: #e4d871;
+    --cyan-panel-bg: color-mix(in srgb, var(--cyan) 25%, transparent); /* průhledný cyan pro vybrané panely */
+    --panel-bg: #56595c; /* světlá šedá pro ostatní panely - dolaď si ji */
 
-    /* ROZMĚRY */
-    --page-width: 980px;                      /* šířka hlavní desky */
-    --fs: clamp(12px, 1.72vh, 15px);          /* písmo úvodní stránky podle výšky okna, nejmíň 12 px */
-    --logo-height: clamp(56px, 15vh, 150px);
-    --gap: clamp(7px, 1.2vh, 12px);
+    /* ROZLOŽENÍ (px) */
+    --page-width: 980px;      /* šířka hlavní listy */
+    --page-pad-x: 14px;
+    --page-pad-y: 10px;
+    --main-pad: 10px;
 
-    /* UFONI – vejdou se vždy jen do volného místa vedle desky */
-    --side: calc((100vw - var(--page-width)) / 2);
-    --ufo-width: min(340px, var(--side) + 20px);   /* ufon s raketou */
-    --ufo-over: 20px;                              /* o kolik špička rakety přesahuje na desku */
-    --ufo1-width: min(210px, var(--side) + 30px);  /* kouřící ufon */
+    /* Vnitřní sloupce uvnitř hlavní listy */
+    --inner-left-width: 130px;
+    --inner-mid-width: 1.35fr;
+    --inner-right-width: 1fr;
+    --inner-gap: 10px;
+
+    /* Velikosti prvků */
+    --logo-width: 320px;
+    --badge-width: 88px;
+    --badge-height: 31px;
 }
 
 * {
@@ -37,347 +43,897 @@
     padding: 0;
 }
 
-body {
-    min-height: 100vh;
-    font-family: "Plus Jakarta Sans", Verdana, sans-serif;
-    font-size: var(--fs);
-    line-height: 1.4;
-    color: var(--ink);
-    background: var(--ink) url("../img/background.jpg") top left / 520px;
-    overflow-x: hidden;
+html {
+    height: 100vh;
+    overflow: hidden; /* stránka se NESMÍ posouvat ani nahoru/dolů, ani do strany */
 }
 
-img { display: block; max-width: 100%; }
-ul { list-style: none; }
-a { color: inherit; }
-p + p { margin-top: 0.45em; }
+body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Plus Jakarta Sans", Verdana, sans-serif;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--white);
+    background-color: var(--black);
+    /* cyan z levého horního rohu k levé části listy + bílá z pravého dolního rohu k pravé části listy */
+    background-image:
+        radial-gradient(
+            ellipse var(--glow-cyan-size, 32%) 75% at 0% 0%,
+            var(--glow-cyan, color-mix(in srgb, var(--cyan) 26%, transparent)) 0%,
+            color-mix(in srgb, var(--cyan) 0%, transparent) 100%
+        ),
+        radial-gradient(
+            ellipse var(--glow-white-size, 40%) 75% at 100% 100%,
+            var(--glow-white, color-mix(in srgb, var(--white) 16%, transparent)) 0%,
+            color-mix(in srgb, var(--white) 0%, transparent) 100%
+        ),
+        url("../img/background.jpg");
+    background-size: cover, cover, var(--bg-tile-size, 520px);
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-position: center, center, top left;
+    padding: var(--page-pad-y) var(--page-pad-x);
+}
 
-:focus-visible {
-    outline: 3px solid var(--ember);
-    outline-offset: 2px;
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--white);
+    text-decoration: underline;
+}
+
+p + p {
+    margin-top: 0.4em;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Utility */
+.sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+    border: 0;
+}
+
+.tiny-note {
+    margin-top: 6px;
+    font-family: "Courier New", monospace;
+    font-size: 0.64rem;
+    color: var(--white);
+    line-height: 1.35;
 }
 
 .page {
     max-width: var(--page-width);
+    height: calc(100vh - (var(--page-pad-y) * 2));
     margin: 0 auto;
-    padding: 8px 0 12px;
     display: flex;
     flex-direction: column;
+    overflow: visible; /* UFO mohou přesahovat levý okraj listy */
 }
 
-/* ---------- logo ---------- */
-.site-header { flex: 0 0 auto; }
+/* Hlavička / logo */
+.site-header {
+    text-align: center;
+    margin-bottom: 4px;
+    padding-top: 0;
+    flex: 0 0 auto;
+}
 
 .hero-logo {
-    height: var(--logo-height);
-    width: auto;
+    width: min(100%, var(--logo-width));
+    height: auto;
     margin: 0 auto;
-    filter: drop-shadow(0 0 8px var(--fin));
+    transform: translateY(var(--logo-y, 0px));
+    filter:
+        drop-shadow(0 0 1px var(--white))
+        drop-shadow(0 0 8px var(--cyan));
 }
 
-.site-header a { display: block; width: fit-content; margin: 0 auto; }
+.header-tagline {
+    margin-top: 2px;
+    font-family: "Courier New", monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: lowercase;
+    color: var(--light-gray);
+}
 
-/* ---------- hlavní deska: kůže + korálkový rámeček ---------- */
+/* UFO v popředí – pozicované vůči hlavní listě */
+.ufo-deco {
+    position: absolute;
+    z-index: 20;
+    height: auto;
+    pointer-events: none; /* dekorace nezakrývá klikání */
+    filter: drop-shadow(0 4px 10px var(--black));
+}
+
+.ufo-left {
+    width: var(--ufo-width);
+    left: calc(-1 * var(--ufo-out));
+    top: var(--ufo-y);
+    transform: rotate(var(--ufo-rotate));
+}
+
+.ufo-sit {
+    width: var(--ufo1-width);
+    left: calc(-1 * var(--ufo1-out));
+    top: var(--ufo1-y);
+    transform: rotate(var(--ufo1-rotate));
+}
+
+/* Hlavní list (jediný panel) */
 .main-box {
     position: relative;
+    background: var(--black);
+    border: 2px solid var(--cyan);
+    padding: var(--main-pad);
+    min-width: 0;
+    flex: 1 1 auto; /* roztáhne se od shora dolů */
     display: flex;
     flex-direction: column;
-    gap: var(--gap);
-    padding: calc(var(--gap) + 6px);
-    background: var(--skin);
-    border: 7px solid var(--outline);
-    border-radius: 26px 20px 28px 18px;
-    outline: 4px dotted var(--skin);
-    outline-offset: -6px;
+    min-height: 0;
 }
 
-/* ---------- panely: trup rakety s černým obrysem ---------- */
+.window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: -2px -2px 8px -2px;
+    padding: 4px 8px;
+    background: var(--dark-gray);
+    border: 1px solid var(--light-gray);
+    font-family: "Courier New", monospace;
+    font-size: 0.66rem;
+    color: var(--white);
+    flex: 0 0 auto;
+}
+
+.window-dots {
+    display: inline-flex;
+    gap: 4px;
+    min-width: 36px;
+}
+
+.window-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--light-gray);
+    border: 1px solid var(--black);
+}
+
+.window-dots span:nth-child(3) {
+    background: var(--cyan);
+}
+
+.window-title {
+    letter-spacing: 0.06em;
+    text-transform: lowercase;
+}
+
+.window-side {
+    color: var(--cyan);
+    min-width: 36px;
+    text-align: right;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    background: var(--dark-gray);
+    border: 1px solid var(--cyan);
+    padding: 4px 10px;
+    margin-bottom: 8px;
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    font-size: 0.76rem;
+    flex: 0 0 auto;
+}
+
+.top-nav {
+    color: var(--white);
+    text-align: center;
+}
+
+.top-nav a { color: var(--white); }
+.top-nav a:hover { color: var(--cyan); text-decoration: none; }
+.nav-sep { color: var(--light-gray); }
+
+/* Vnitřní mřížka hlavní listy – roztáhne se až k chatu */
+.inner-grid {
+    display: grid;
+    grid-template-columns: var(--inner-left-width) minmax(0, 1fr);
+    gap: var(--inner-gap);
+    align-items: stretch;
+    flex: 1 1 auto;
+}
+
+.col-left,
+.col-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--inner-gap);
+    min-width: 0;
+}
+
+.intro-box,
+.info-row {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.link-me {
+    flex: 1 1 auto;
+}
+
+/* Tři informační listy vedle sebe pod úvodem – táhnou se dolů k chatu */
+.info-row {
+    display: grid;
+    grid-template-columns: 1.15fr 1.15fr 0.95fr;
+    gap: var(--inner-gap);
+    align-items: stretch;
+}
+
+.info-row .panel {
+    display: flex;
+    flex-direction: column;
+}
+
 .panel {
     position: relative;
+    background: var(--panel-bg);
+    border: 1px solid var(--cyan);
+    padding: 6px;
     min-width: 0;
-    padding: 0.7em 0.9em;
-    background: var(--rocket);
-    border: 3px solid var(--ink);
-    border-radius: 14px 10px 16px 9px;
+}
+
+/* Vybrané panely s průhledným cyan pozadím */
+.chat-box,
+.specs-panel,
+.updates-box {
+    background: var(--cyan-panel-bg);
 }
 
 .panel h1 {
-    font-size: 1.7em;
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.3em;
+    font-size: 1.35rem;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 6px;
 }
 
-/* nadpis jako nalepený štítek */
+.intro-box h1 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
 .panel h2 {
-    width: fit-content;
-    margin-bottom: 0.5em;
-    padding: 0.1em 0.6em;
-    font-size: 1.05em;
-    font-weight: 800;
-    line-height: 1.3;
-    background: var(--fin);
-    border: 2px solid var(--ink);
-    border-radius: 6px 9px 5px 8px;
-    transform: rotate(-1.5deg);
+    font-size: 0.84rem;
+    color: var(--cyan);
+    margin-bottom: 6px;
+    font-family: "Courier New", monospace;
 }
 
-.panel:nth-of-type(even) h2 { transform: rotate(1.2deg); }
+.panel-title-small {
+    margin-bottom: 6px;
+    font-size: 0.74rem !important;
+    text-transform: lowercase;
+}
 
-/* ---------- menu ---------- */
-.site-menu {
+.eyebrow {
+    font-family: "Courier New", monospace;
+    font-size: 0.64rem;
+    color: var(--cyan);
+    margin-bottom: 2px;
+    text-transform: lowercase;
+}
+
+.intro-box p {
+    font-size: 0.72rem;
+    line-height: 1.3;
+}
+
+.status-line {
+    margin-top: 6px;
+    font-family: "Courier New", monospace;
+    font-size: 0.66rem;
+    color: var(--light-gray);
+    padding-top: 6px;
+    border-top: 1px dashed var(--light-gray);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.sticker-tag {
+    position: absolute;
+    top: -9px;
+    left: 8px;
+    z-index: 5;
+    background: var(--cyan);
+    color: var(--black);
+    font-family: "Courier New", monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    transform: rotate(-4deg);
+    border: 1px solid var(--white);
+}
+
+.alt-tag {
+    left: auto;
+    right: 8px;
+    background: var(--white);
+    color: var(--black);
+    transform: rotate(4deg);
+}
+
+.photo-panel { padding-top: 12px; }
+
+.photo-caption {
+    margin-top: 3px;
+    font-family: "Courier New", monospace;
+    font-size: 0.6rem;
+    color: var(--white);
+    text-align: center;
+}
+
+.photo-panel .square-slot {
+    max-height: 60px;
+}
+
+.square-slot {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1px dashed var(--cyan);
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.slot-img { width: 100%; height: 100%; object-fit: cover; }
+
+.slot-img-contain { object-fit: contain; }
+
+.badges-88x31 {
     display: flex;
     flex-wrap: wrap;
+    gap: 4px;
+    align-items: flex-start;
     justify-content: center;
-    gap: 6px 10px;
+}
+
+.badge-slot {
+    width: var(--badge-width);
+    height: var(--badge-height);
+    border: 1px solid var(--light-gray);
+    background: var(--black);
+    color: var(--white);
+    font-family: "Courier New", monospace;
+    font-size: 0.64rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    flex: 0 0 auto;
+}
+
+.badge-link:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+/* Levé menu */
+.site-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 }
 
 .site-menu a {
-    padding: 0.3em 0.9em;
-    font-weight: 700;
+    display: block;
+    padding: 2px 8px;
+    background: var(--black);
+    border: 1px solid var(--light-gray);
+    border-left: 4px solid var(--cyan);
+    color: var(--white);
+    font-family: "Courier New", monospace;
+    font-size: 0.68rem;
     text-decoration: none;
-    background: var(--fin);
-    border: 3px solid var(--ink);
-    border-radius: 10px 14px 9px 13px;
-    transition: transform 0.12s;
 }
 
-.site-menu a:nth-child(odd) { transform: rotate(-1.2deg); }
-.site-menu a:nth-child(even) { transform: rotate(1deg); }
-.site-menu a:hover { background: var(--ember); transform: rotate(0) translateY(-2px); }
-.site-menu a[aria-current] { background: var(--rocket); }
-.site-menu .menu-ig { background: var(--ink); color: var(--rocket); }
-.site-menu .menu-ig:hover { color: var(--ink); }
-
-/* ---------- seznamy ---------- */
-.contact-links { display: flex; flex-direction: column; gap: 0.35em; }
-.contact-label { font-weight: 800; }
-
-.contact-label::before {
-    content: "";
-    display: inline-block;
-    width: 0.55em;
-    height: 0.55em;
-    margin-right: 0.45em;
-    background: var(--ember);
-    border: 1.5px solid var(--ink);
-    border-radius: 50%;
+.site-menu a:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+    text-decoration: none;
 }
 
-.timeline { display: flex; flex-direction: column; gap: 0.55em; }
+.link-me {
+    padding-top: 10px;
+    text-align: center;
+}
+
+.ig-button {
+    display: block;
+    margin-top: 2px;
+    padding: 3px 6px;
+    background: var(--black);
+    border: 1px solid var(--cyan);
+    color: var(--white);
+    text-decoration: none;
+}
+
+.ig-button:hover {
+    background: var(--dark-gray);
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+.ig-label {
+    display: block;
+    font-family: "Courier New", monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 2px;
+}
+
+.ig-handle {
+    display: block;
+    font-family: "Courier New", monospace;
+    font-size: 0.62rem;
+    color: var(--light-gray);
+    word-break: break-word;
+}
+
+/* Kontakty / seznamy */
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.66rem;
+}
+
+.contact-links li {
+    padding-left: 2px;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-height: 1.4;
+}
+
+.contact-label {
+    font-family: "Courier New", monospace;
+    color: var(--cyan);
+    margin-right: 4px;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.62rem;
+}
 
 .timeline li {
-    padding-left: 0.8em;
-    border-left: 4px solid var(--fin);
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+    padding-bottom: 3px;
+    border-bottom: 1px dashed var(--light-gray);
 }
 
-.log-date { display: block; font-weight: 800; }
-
-/* ---------- fotka jako polaroid přilepený přes okraj ---------- */
-.polaroid {
-    float: right;
-    width: 13em;
-    margin: -1.1em -1.4em 0.3em 1em;
-    padding: 6px 6px 3px;
-    background: #fff;
-    border: 2px solid var(--ink);
-    transform: rotate(4deg);
-    position: relative;
-    z-index: 3;
+.timeline li:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
 }
 
-.polaroid img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
-.polaroid figcaption { font-weight: 700; text-align: center; font-size: max(12px, 0.9em); }
-
-/* ---------- chat ---------- */
-.chat-box { display: flex; flex-direction: column; }
-
-.chat-log {
-    flex: 1 1 0;
-    min-height: 3.4em;
-    overflow-y: auto;
-    padding: 0.5em 0.8em;
-    color: var(--rocket);
-    background: var(--ink);
-    border-radius: 8px;
-}
-
-.chat-msg { overflow-wrap: anywhere; }
-.chat-msg + .chat-msg { margin-top: 0.25em; }
-.chat-name { font-weight: 700; color: var(--fin); }
-.chat-time { margin-right: 0.5em; color: var(--skin); }
-
-.chat-form { display: flex; gap: 6px; margin-top: 6px; }
-
-.chat-form input,
-.chat-form button[type="submit"],
-.chat-identity {
-    min-width: 0;
-    padding: 0.35em 0.7em;
-    font: inherit;
-    color: var(--ink);
-    background: #fff;
-    border: 2px solid var(--ink);
-    border-radius: 8px;
-}
-
-.chat-form input::placeholder { color: var(--outline); opacity: 1; }
-#chat-name { flex: 0 1 11em; }
-#chat-message { flex: 1 1 auto; }
-
-.chat-form button[type="submit"] {
-    padding-inline: 1.2em;
-    font-weight: 800;
-    background: var(--ember);
-    cursor: pointer;
-}
-
-.chat-form button[type="submit"]:hover { background: var(--fin); }
-
-.chat-identity { display: flex; align-items: center; gap: 0.6em; flex: 0 1 auto; }
-.chat-identity[hidden] { display: none; }
-
-.identity-label {
-    max-width: 9em;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.log-date {
+    font-family: "Courier New", monospace;
+    color: var(--cyan);
+    font-size: 0.56rem;
+    line-height: 1.35;
     white-space: nowrap;
 }
 
-.identity-change {
-    font: inherit;
-    font-size: max(12px, 0.9em);
-    color: var(--outline);
-    background: none;
-    border: 0;
-    text-decoration: underline;
-    cursor: pointer;
+.log-text {
+    color: var(--white);
+    line-height: 1.35;
+    overflow-wrap: break-word;
 }
 
-/* ---------- ufoni ---------- */
-.ufo {
-    position: absolute;
-    max-width: none;
-    height: auto;
-    pointer-events: none;
-    z-index: 2;
-}
-
-.ufo-rocket {
-    width: var(--ufo-width);
-    right: calc(100% - var(--ufo-over));
-    bottom: -70px;
-    transform: rotate(-3deg);
-}
-
-.ufo-smoke {
-    width: var(--ufo1-width);
-    left: calc(100% - var(--ufo1-width) * 0.16);
-    top: -20px;
-}
-
-.main-footer { text-align: center; font-weight: 700; }
-.footer-sep { color: var(--ink); margin: 0 0.4em; }
-
-/* ==========================================================
-   ÚVODNÍ STRÁNKA – vždy přesně na výšku okna, bez posouvání
-   ========================================================== */
-.home, .home body { height: 100vh; height: 100dvh; overflow: hidden; }
-.home .page { height: 100%; }
-.home .main-box { flex: 1 1 auto; min-height: 0; }
-
-.home-grid {
+/* Legendarní chat – dole, vyplní zbytek listy */
+.chat-box {
+    margin-top: var(--inner-gap);
+    padding: 7px;
     flex: 1 1 auto;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 19.5em;
-    gap: var(--gap);
-}
-
-.col-main {
-    min-height: 0;
-    display: grid;
-    grid-template: auto 1fr / 1.1fr 1fr;
-    gap: var(--gap);
-}
-
-.intro-box { grid-column: 1 / 3; }
-
-.col-side {
-    min-height: 0;
+    min-height: 120px;
     display: flex;
     flex-direction: column;
-    gap: var(--gap);
+    overflow: hidden;
 }
 
-.home .chat-box { flex: 1 1 0; min-height: 0; }
-.home .chat-form { flex-wrap: wrap; }
-.home #chat-name, .home .chat-identity { flex: 1 1 100%; justify-content: space-between; }
-.home #chat-message { flex: 1 1 0; }
-
-/* ==========================================================
-   PODSTRÁNKY – normálně se posouvají
-   ========================================================== */
-.subpage { --fs: 16px; --page-width: 760px; --gap: 14px; --logo-height: 130px; }
-.subpage .panel { padding: 1em 1.2em; }
-.subpage .panel p a { font-weight: 700; text-decoration-color: var(--ember); text-decoration-thickness: 3px; }
-.subpage .ufo-rocket { bottom: auto; top: 60px; }
-
-/* nízké okno (notebook): Timeline na jeden řádek, aby zbylo místo na chat */
-@media (max-height: 760px) and (min-width: 901px) {
-    .home-grid { grid-template-columns: minmax(0, 1fr) 25em; }
-    .home .log-date { display: inline; margin-right: 0.3em; }
-    .home .timeline { gap: 0.35em; }
-    .home .main-footer { display: none; }
+.chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    flex: 0 0 auto;
 }
 
-/* málo místa po stranách: ufoni by jen koukali zpoza okraje */
-@media (max-width: 1240px) {
-    .home .ufo { display: none; }
-}
-@media (max-width: 1040px) {
-    .page { margin-inline: 12px; }
-    .ufo { display: none; }
+.chat-head h2 { margin-bottom: 0; }
+
+.chat-status {
+    font-family: "Courier New", monospace;
+    font-size: 0.64rem;
+    color: var(--light-gray);
 }
 
-/* ==========================================================
-   TELEFON A TABLET – logo, menu, úvod, chat
-   ========================================================== */
+.chat-log {
+    background: var(--black);
+    border: 1px solid var(--light-gray);
+    padding: 8px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    font-family: "Courier New", monospace;
+    font-size: 0.7rem;
+    line-height: 1.45;
+}
+
+.chat-msg { word-break: break-word; }
+.chat-msg + .chat-msg { margin-top: 5px; }
+.chat-name { color: var(--cyan); }
+.chat-time { color: var(--light-gray); margin-right: 6px; }
+.chat-empty { color: var(--light-gray); }
+
+.chat-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+    flex: 0 0 auto;
+}
+
+.chat-form input,
+.chat-form button {
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid var(--light-gray);
+    padding: 6px 8px;
+    font: inherit;
+    font-family: "Courier New", monospace;
+    font-size: 0.7rem;
+    min-width: 0;
+}
+
+.chat-form input::placeholder { color: var(--light-gray); }
+.chat-form input:focus { outline: 1px solid var(--cyan); border-color: var(--cyan); }
+
+#chat-name { flex: 0 0 110px; width: 110px; }
+#chat-message { flex: 1 1 160px; }
+
+.chat-form button {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.chat-form button:hover { background: var(--dark-gray); color: var(--white); }
+
+.chat-identity {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 110px;
+    padding: 0 8px;
+    border: 1px solid var(--cyan);
+    background: var(--black);
+    font-family: "Courier New", monospace;
+    font-size: 0.68rem;
+}
+
+.chat-identity[hidden] { display: none; }
+
+.identity-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--light-gray);
+}
+
+.identity-label strong { color: var(--cyan); }
+
+.identity-change {
+    background: transparent;
+    border: none;
+    color: var(--light-gray);
+    font-family: "Courier New", monospace;
+    font-size: 0.62rem;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+}
+
+.identity-change:hover { color: var(--white); }
+
+/* Docs / links */
+.webring-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: "Courier New", monospace;
+    font-size: 0.7rem;
+    padding: 2px 0;
+}
+
+.webring-name { color: var(--light-gray); }
+.recovery-note { margin-top: 6px; }
+
+/* Spodní část uvnitř hlavní listy (NE samostatná lišta) */
+.main-footer {
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px solid var(--light-gray);
+    text-align: center;
+    font-family: "Courier New", monospace;
+    font-size: 0.66rem;
+    color: var(--light-gray);
+    flex: 0 0 auto;
+}
+
+.footer-sep {
+    color: var(--cyan);
+    margin: 0 6px;
+}
+
+/* PODSTRÁNKY (missions, obc, contact, join): na rozdíl od úvodní stránky se
+   normálně posouvají a mají čitelnější písmo */
+html.subpage,
+.subpage body {
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.subpage {
+    --page-width: 760px;
+    --bg-tile-size: 520px;
+}
+
+.subpage .page { height: auto; }
+
+.subpage .main-box {
+    margin-top: 10px;
+    flex: 0 0 auto;
+    gap: var(--inner-gap);
+}
+
+.subpage .site-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.subpage .site-menu a {
+    flex: 1 1 auto;
+    padding: 6px 8px;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.site-menu a[aria-current] {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+.subpage .panel { padding: 12px; }
+.subpage .panel p { font-size: 0.95rem; line-height: 1.5; }
+.subpage .panel h2 { font-size: 1rem; }
+.subpage .contact-links { font-size: 0.9rem; }
+.subpage .panel a:not(.site-menu a) { text-decoration: underline; }
+
+/* Responsivita */
 @media (max-width: 900px) {
-    :root { --fs: 14px; --gap: 9px; --logo-height: clamp(54px, 11vh, 90px); }
-    .subpage { --fs: 16px; }
-    .page { margin-inline: 8px; padding: 6px 0 8px; }
-    .main-box { padding: 12px; border-width: 6px; }
-    .home-grid { display: flex; flex-direction: column; }
-    .col-main { display: block; }
-    .col-side { flex: 1 1 0; }
-    .col-main > .panel:not(.intro-box),
-    .updates-box,
-    .home .main-footer,
-    .polaroid { display: none; }
-    .site-menu { gap: 6px; }
-    .site-menu a { padding: 0.35em 0.7em; }
-    .chat-form input { font-size: 16px; } /* menší písmo by iPhone při psaní přiblížil */
+    .inner-grid {
+        grid-template-columns: 132px minmax(0, 1fr);
+    }
+    .info-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-/* nízký telefon: z úvodu jen to hlavní, aby zbylo místo na chat */
-@media (max-width: 900px) and (max-height: 760px) {
-    .intro-more { display: none; }
+/* TELEFON – jednoduchá samostatná verze: velké logo, úvod, menu, chat, jeden UFO */
+@media (max-width: 680px) {
+    html, body {
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+    body {
+        padding: 8px;
+    }
+    .page {
+        height: auto;
+        min-height: calc(100vh - 16px);
+        overflow: visible;
+        zoom: 1;
+    }
+    .site-header {
+        margin-bottom: 10px;
+    }
+    .hero-logo {
+        width: 100%;
+        max-width: 420px;
+        transform: none;
+    }
+    .header-tagline {
+        display: block;
+        margin-top: 6px;
+    }
+    .main-box {
+        flex: 0 0 auto;
+        padding: 10px;
+        overflow: hidden; /* nic nedělá vodorovný scroll */
+    }
+    /* Na mobilu zůstane jen úvod, menu a chat */
+    .top-nav,
+    .photo-panel,
+    .link-me,
+    .info-row,
+    .main-footer {
+        display: none !important;
+    }
+    .inner-grid {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .col-main { order: 1; }
+    .col-left { order: 2; }
+    .col-left, .col-main {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+    .panel {
+        padding: 12px;
+    }
+    .intro-box .eyebrow {
+        font-size: 0.74rem;
+    }
+    .intro-box h1 {
+        font-size: 1.1rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+    }
+    .intro-box p {
+        font-size: 0.88rem;
+        line-height: 1.45;
+    }
+    .status-line {
+        font-size: 0.72rem;
+    }
+    .badges-panel .panel-title-small {
+        font-size: 0.78rem !important;
+        margin-bottom: 10px;
+    }
+    .site-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .site-menu a {
+        padding: 12px 8px;
+        font-size: 0.8rem;
+        text-align: center;
+        border-left: 1px solid var(--light-gray);
+        border-top: 3px solid var(--cyan);
+    }
+    .chat-box {
+        order: 3;
+        flex: 0 0 auto;
+        min-height: 0;
+        margin-top: 12px;
+        padding: 10px;
+    }
+    .chat-head h2 {
+        font-size: 0.95rem;
+    }
+    .chat-log {
+        min-height: 140px;
+        max-height: 240px;
+        font-size: 0.78rem;
+    }
+    .chat-form input, .chat-form button {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+    #chat-name, .chat-identity {
+        flex: 1 1 100%;
+        min-height: 40px;
+    }
+    #chat-message {
+        flex: 1 1 180px;
+    }
+    /* Na mobilu jen jeden UFO (ufon.png) pod chatem */
+    .ufo-sit {
+        display: none !important;
+    }
+    .ufo-left {
+        order: 4;
+        position: relative;
+        display: block;
+        left: auto;
+        top: auto;
+        width: min(50%, 150px);
+        margin: 16px auto 4px;
+        transform: rotate(var(--ufo-rotate, -6deg));
+    }
 }
 
-@media (max-width: 900px) and (max-height: 655px) {
-    .home .chat-box h2 { display: none; }
+/* Na nižších obrazovkách (ne na telefonu) celou stránku mírně zmenšit, aby zůstala na jedné stránce */
+@media (max-height: 790px) and (min-width: 681px) {
+    .page { height: calc((100vh - (var(--page-pad-y) * 2)) / 0.96); zoom: 0.96; }
+    .site-header { margin-bottom: 2px; }
+    .header-tagline { display: none; }
+    .top-nav { padding: 3px 8px; margin-bottom: 5px; }
+    .inner-grid, .col-left, .col-main { gap: 5px; }
+    .photo-panel .square-slot { max-height: 48px; }
+    .chat-box { min-height: 80px; margin-top: 5px; }
 }
 
-/* opravdu nízké okno (např. telefon naležato): radši posouvat než uříznout obsah */
-@media (max-height: 560px) {
-    .home, .home body { height: auto; overflow-y: auto; }
-    .home .page { height: auto; }
-    .home .main-box, .home-grid, .col-side { flex: none; min-height: auto; }
-    .home .chat-box { flex: none; height: 230px; }
+@media (max-height: 700px) and (min-width: 681px) {
+    .page { height: calc((100vh - (var(--page-pad-y) * 2)) / 0.88); zoom: 0.88; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .site-menu a { transition: none; }
+@media (max-height: 640px) and (min-width: 681px) {
+    .page { height: calc((100vh - (var(--page-pad-y) * 2)) / 0.80); zoom: 0.80; }
+    .panel { padding: 4px; }
+    .main-box { padding: 5px; }
+    .chat-box { min-height: 70px; }
+    .site-menu a { padding: 1px 6px; }
+    .intro-box p { font-size: 0.68rem; }
+    .main-footer { margin-top: 3px; padding-top: 3px; }
 }

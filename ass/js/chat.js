@@ -170,11 +170,11 @@
             nameInput.hidden = true;
             identity.hidden = false;
             identityName.textContent = name;
-            msgInput.placeholder = "message... (/help)";
+            msgInput.placeholder = "write a message, " + name + "... (/help)";
         } else {
             nameInput.hidden = false;
             identity.hidden = true;
-            msgInput.placeholder = "message... (/help)";
+            msgInput.placeholder = "write a message... (/help)";
         }
     }
 
