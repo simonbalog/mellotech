@@ -1,6 +1,6 @@
 @font-face {
     font-family: "Plus Jakarta Sans";
-    src: url("../fnt/PlusJakartaSans-VariableFont_wght.ttf") format("truetype");
+    src: url("../fonts/plus-jakarta-sans.ttf") format("truetype");
     font-weight: 200 800;
     font-style: normal;
     font-display: swap;
@@ -68,7 +68,7 @@ body {
             var(--glow-white, color-mix(in srgb, var(--white) 16%, transparent)) 0%,
             color-mix(in srgb, var(--white) 0%, transparent) 100%
         ),
-        url("../img/background.jpg");
+        url("../images/background.jpg");
     background-size: cover, cover, var(--bg-tile-size, 520px);
     background-repeat: no-repeat, no-repeat, repeat;
     background-position: center, center, top left;
@@ -897,7 +897,7 @@ html.subpage,
     #chat-message {
         flex: 1 1 180px;
     }
-    /* Na mobilu jen jeden UFO (ufon.png) pod chatem */
+    /* Na mobilu jen jeden UFO (ufo-left.webp) pod chatem */
     .ufo-sit {
         display: none !important;
     }

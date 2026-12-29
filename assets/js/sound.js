@@ -5,8 +5,8 @@
     "use strict";
 
     var POS_KEY = "mellotech_music_pos";
-    var CLICK_SRC = "ass/snd/click.mp3";
-    var bgSound = new Audio("ass/snd/background.mp3");
+    var CLICK_SRC = "assets/audio/click.mp3";
+    var bgSound = new Audio("assets/audio/background.mp3");
     bgSound.preload = "auto";
     bgSound.loop = true;
     bgSound.volume = 0.2;
